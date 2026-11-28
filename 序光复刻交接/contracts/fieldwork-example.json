@@ -1,0 +1,72 @@
+{
+  "guest": {
+    "account": null,
+    "events": [
+      {
+        "alias": "UGREEN",
+        "cat": "黑客松",
+        "checked": "",
+        "deadlines": {
+          "delivery": null,
+          "registration": null
+        },
+        "health": "待检查",
+        "home": "https://hackathon.ugnas.com/index.php",
+        "id": "ugnas",
+        "name": "绿联 AI NAS 黑客松",
+        "type": "产品开发",
+        "url": "https://hackathon.ugnas.com/index.php"
+      }
+    ],
+    "planned": [],
+    "saved": [],
+    "today": "2026-11-26"
+  },
+  "catalog_count": 90,
+  "participate": {
+    "ok": true
+  },
+  "account_only": {
+    "account": "示例同学",
+    "events": [],
+    "planned": [
+      "c20"
+    ],
+    "saved": [],
+    "today": "2026-11-26"
+  },
+  "state_keys": [
+    "agentEngine",
+    "events",
+    "interval",
+    "news",
+    "revision",
+    "state",
+    "today",
+    "user"
+  ],
+  "project_state": {
+    "agentRuns": [],
+    "agentThread": 0,
+    "agentThreads": [
+      {
+        "created": "",
+        "id": 0,
+        "title": "项目初始对话"
+      }
+    ],
+    "awards": [],
+    "chats": [],
+    "event": "c20",
+    "files": [],
+    "inputFiles": [],
+    "room": "da75d27fc8154e14b436d805b89e9642",
+    "tasks": [
+      {
+        "done": false,
+        "text": "核对当届赛事要求"
+      }
+    ],
+    "team": null
+  }
+}

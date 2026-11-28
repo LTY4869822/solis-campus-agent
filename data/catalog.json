@@ -1,0 +1,837 @@
+[
+  {
+    "id": "c01",
+    "name": "中国国际大学生创新大赛(原\"互联网+\"大赛)",
+    "category": "学科竞赛",
+    "type": "创新创业",
+    "url": "http://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_gdjy/gdjy_scjy/cxcyjy_ggssfa/",
+    "home": "https://cy.ncss.cn/",
+    "display": "中国国际大学生创新大赛",
+    "directoryNo": 1
+  },
+  {
+    "id": "c02",
+    "name": "\"挑战杯\"全国大学生课外学术科技作品竞赛",
+    "category": "学科竞赛",
+    "type": "科技创新",
+    "url": "https://www.tiaozhanbei.net/tzb",
+    "display": "挑战杯(科技)",
+    "directoryNo": 2,
+    "home": "https://www.tiaozhanbei.net/"
+  },
+  {
+    "id": "c03",
+    "name": "\"挑战杯\"中国大学生创业计划大赛",
+    "category": "学科竞赛",
+    "type": "创新创业",
+    "url": "https://www.tiaozhanbei.net/tzb",
+    "display": "挑战杯(创业)",
+    "directoryNo": 3,
+    "home": "https://www.tiaozhanbei.net/"
+  },
+  {
+    "id": "c04",
+    "name": "ACM国际大学生程序设计竞赛",
+    "category": "学科竞赛",
+    "type": "程序设计",
+    "url": "https://icpc.global/",
+    "display": "ACM-ICPC",
+    "directoryNo": 4
+  },
+  {
+    "id": "c05",
+    "name": "全国大学生数学建模竞赛",
+    "category": "学科竞赛",
+    "type": "数学建模",
+    "url": "https://www.mcm.edu.cn/",
+    "display": "CUMCM",
+    "directoryNo": 5
+  },
+  {
+    "id": "c06",
+    "name": "全国大学生电子设计竞赛",
+    "category": "学科竞赛",
+    "type": "电子设计",
+    "url": "https://www.nuedc-training.com.cn/",
+    "display": "NUEDC",
+    "directoryNo": 6
+  },
+  {
+    "id": "c07",
+    "name": "中国大学生医学技术技能大赛",
+    "category": "学科竞赛",
+    "type": "医学",
+    "url": "https://medu.bjmu.edu.cn/cms/show.action?code=publish_4af037e16e264f60016eaa7dea950ef4&siteid=100001",
+    "display": "医学技能大赛",
+    "directoryNo": 7
+  },
+  {
+    "id": "c08",
+    "name": "全国大学生机械创新设计大赛",
+    "category": "学科竞赛",
+    "type": "机械设计",
+    "url": "https://umic.moocollege.com/",
+    "display": "CMIDC",
+    "directoryNo": 8
+  },
+  {
+    "id": "c09",
+    "name": "全国大学生结构设计竞赛",
+    "category": "学科竞赛",
+    "type": "结构设计",
+    "url": "http://www.structurecontest.com/",
+    "display": "结构设计竞赛",
+    "directoryNo": 9
+  },
+  {
+    "id": "c10",
+    "name": "全国大学生广告艺术大赛",
+    "category": "创意设计",
+    "type": "艺术设计",
+    "url": "https://www.sun-ada.net/home/newss.html",
+    "display": "NCAC",
+    "directoryNo": 10,
+    "home": "https://www.sun-ada.net/"
+  },
+  {
+    "id": "c11",
+    "name": "全国大学生智能汽车竞赛",
+    "category": "学科竞赛",
+    "type": "智能车",
+    "url": "https://www.smartcar.zone/",
+    "display": "智能车竞赛",
+    "directoryNo": 11,
+    "watchNotices": [
+      "https://www.smartcar.zone/contents/1152/1169.html"
+    ]
+  },
+  {
+    "id": "c12",
+    "name": "全国大学生电子商务\"创新、创意及创业\"挑战赛",
+    "category": "学科竞赛",
+    "type": "电子商务",
+    "url": "https://www.3chuang.net/",
+    "display": "三创赛",
+    "directoryNo": 12
+  },
+  {
+    "id": "c13",
+    "name": "中国大学生工程实践与创新能力大赛",
+    "category": "学科竞赛",
+    "type": "工程实践",
+    "url": "http://www.gcxl.edu.cn/new/index.html",
+    "display": "工程实践与创新",
+    "directoryNo": 13
+  },
+  {
+    "id": "c14",
+    "name": "全国大学生物流设计大赛",
+    "category": "学科竞赛",
+    "type": "物流管理",
+    "url": "http://www.chinawuliu.com.cn/lhhzq/wljy/",
+    "home": "https://wljgjy.clpp.org.cn/",
+    "display": "物流设计大赛",
+    "directoryNo": 14
+  },
+  {
+    "id": "c15",
+    "name": "\"外研社·国才杯\"\"理解当代中国\"全国大学生外语能力大赛",
+    "category": "学科竞赛",
+    "type": "语言能力",
+    "url": "https://ucc.fltrp.com/",
+    "display": "外研社国才杯",
+    "directoryNo": 15
+  },
+  {
+    "id": "c16",
+    "name": "两岸新锐设计竞赛·华灿奖",
+    "category": "创意设计",
+    "type": "艺术设计",
+    "url": "http://www.huacanjiang.com/home",
+    "display": "华灿奖",
+    "directoryNo": 16
+  },
+  {
+    "id": "c17",
+    "name": "全国大学生创新创业训练计划年会展示",
+    "category": "学科竞赛",
+    "type": "科研训练",
+    "url": "http://gjcxcy.bjtu.edu.cn/Index.aspx",
+    "display": "SRTP",
+    "directoryNo": 17
+  },
+  {
+    "id": "c18",
+    "name": "全国大学生化工设计竞赛",
+    "category": "学科竞赛",
+    "type": "化工设计",
+    "url": "http://iche.zju.edu.cn/",
+    "display": "化工设计竞赛",
+    "directoryNo": 18
+  },
+  {
+    "id": "c19",
+    "name": "全国大学生机器人大赛",
+    "category": "学科竞赛",
+    "type": "机器人",
+    "url": "https://www.robomaster.com/zh-CN/resource/announcement/competition",
+    "display": "RoboMaster",
+    "directoryNo": 19,
+    "home": "https://www.robomaster.com/zh-CN/"
+  },
+  {
+    "id": "c20",
+    "name": "全国大学生市场调查与分析大赛",
+    "category": "学科竞赛",
+    "type": "市场调查",
+    "url": "http://www.china-cssc.org/",
+    "registrationGroups": {
+      "college": "本科组、专科组",
+      "graduate": "研究生组、在华留学生组"
+    },
+    "display": "市场调查与分析",
+    "directoryNo": 20
+  },
+  {
+    "id": "c21",
+    "name": "全国大学生先进成图技术与产品信息建模创新大赛",
+    "category": "学科竞赛",
+    "type": "工程制图",
+    "url": "http://www.chengtudasai.com/",
+    "display": "先进成图大赛",
+    "directoryNo": 21
+  },
+  {
+    "id": "c22",
+    "name": "全国三维数字化创新设计大赛",
+    "category": "创意设计",
+    "type": "数字设计",
+    "url": "https://3dds.3ddl.net/",
+    "display": "三维数字化大赛",
+    "directoryNo": 22
+  },
+  {
+    "id": "c23",
+    "name": "\"西门子杯\"中国智能制造挑战赛",
+    "category": "企业挑战",
+    "type": "智能制造",
+    "url": "http://www.siemenscup-cimc.org.cn/",
+    "display": "西门子杯",
+    "directoryNo": 23
+  },
+  {
+    "id": "c24",
+    "name": "中国大学生服务外包创新创业大赛",
+    "category": "学科竞赛",
+    "type": "服务外包",
+    "url": "https://www.fwwb.org.cn/",
+    "display": "服务外包大赛",
+    "directoryNo": 24
+  },
+  {
+    "id": "c25",
+    "name": "中国大学生计算机设计大赛",
+    "category": "创意设计",
+    "type": "程序设计",
+    "url": "https://jsjds.blcu.edu.cn/",
+    "display": "CCCCC",
+    "directoryNo": 25
+  },
+  {
+    "id": "c26",
+    "name": "中国高校计算机大赛",
+    "category": "学科竞赛",
+    "type": "程序设计",
+    "url": "https://www.c4best.cn/",
+    "display": "中国高校计算机大赛",
+    "directoryNo": 26
+  },
+  {
+    "id": "c27",
+    "name": "\"蓝桥杯\"全国软件和信息技术专业人才大赛",
+    "category": "学科竞赛",
+    "type": "程序设计",
+    "url": "https://dasai.lanqiao.cn/",
+    "display": "LanQiao Cup",
+    "directoryNo": 27
+  },
+  {
+    "id": "c28",
+    "name": "米兰设计周--中国高校设计学科师生优秀作品展",
+    "category": "创意设计",
+    "type": "艺术设计",
+    "url": "https://www.milan-aap.org.cn/",
+    "display": "米兰设计周",
+    "directoryNo": 28
+  },
+  {
+    "id": "c29",
+    "name": "全国大学生地质技能竞赛",
+    "category": "学科竞赛",
+    "type": "地质学",
+    "url": "https://yuanxi.cugb.edu.cn/competition/",
+    "display": "地质技能竞赛",
+    "directoryNo": 29
+  },
+  {
+    "id": "c30",
+    "name": "全国大学生光电设计竞赛",
+    "category": "学科竞赛",
+    "type": "光电技术",
+    "url": "https://gd.moocollege.com/",
+    "display": "光电设计竞赛",
+    "directoryNo": 30
+  },
+  {
+    "id": "c31",
+    "name": "全国大学生集成电路创新创业大赛",
+    "category": "学科竞赛",
+    "type": "集成电路",
+    "url": "http://univ.ciciec.com/",
+    "display": "集成电路大赛",
+    "directoryNo": 31
+  },
+  {
+    "id": "c32",
+    "name": "全国大学生金相技能大赛",
+    "category": "学科竞赛",
+    "type": "材料学",
+    "url": "https://www.jxds.tech/tongzhi",
+    "display": "金相技能大赛",
+    "directoryNo": 32,
+    "home": "https://www.jxds.tech/"
+  },
+  {
+    "id": "c33",
+    "name": "全国大学生信息安全竞赛",
+    "category": "学科竞赛",
+    "type": "信息安全",
+    "url": "http://www.ciscn.cn/",
+    "display": "信息安全竞赛",
+    "directoryNo": 33
+  },
+  {
+    "id": "c34",
+    "name": "未来设计师·全国高校数字艺术设计大赛",
+    "category": "创意设计",
+    "type": "艺术设计",
+    "url": "https://www.ncda.org.cn/",
+    "display": "未来设计师",
+    "directoryNo": 34
+  },
+  {
+    "id": "c35",
+    "name": "全国周培源大学生力学竞赛",
+    "category": "学科竞赛",
+    "type": "物理竞赛",
+    "url": "http://zpy.cstam.org.cn/index.aspx",
+    "display": "周培源力学竞赛",
+    "directoryNo": 35
+  },
+  {
+    "id": "c36",
+    "name": "中国大学生机械工程创新创意大赛",
+    "category": "学科竞赛",
+    "type": "机械工程",
+    "url": "http://www.gczbds.org",
+    "display": "机械工程创新",
+    "directoryNo": 36
+  },
+  {
+    "id": "c37",
+    "name": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+    "category": "学科竞赛",
+    "type": "机器人",
+    "url": "https://rcccaa.drct-caa.org.cn/",
+    "display": "RoboCup机器人",
+    "directoryNo": 37
+  },
+  {
+    "id": "c38",
+    "name": "\"中国软件杯\"大学生软件设计大赛",
+    "category": "学科竞赛",
+    "type": "软件设计",
+    "url": "http://www.cnsoftbei.com/",
+    "display": "中国软件杯",
+    "directoryNo": 38
+  },
+  {
+    "id": "c39",
+    "name": "中美青年创客大赛",
+    "category": "学科竞赛",
+    "type": "创客",
+    "url": "https://chinaus-maker.cscse.edu.cn/",
+    "display": "中美创客大赛",
+    "directoryNo": 39
+  },
+  {
+    "id": "c40",
+    "name": "睿抗机器人开发者大赛(RAICOM)",
+    "category": "学科竞赛",
+    "type": "机器人",
+    "url": "https://www.raicom.com.cn/docs.html",
+    "display": "睿抗机器人",
+    "directoryNo": 40,
+    "home": "https://www.raicom.com.cn/"
+  },
+  {
+    "id": "c41",
+    "name": "\"大唐杯\"全国大学生新一代信息通信技术大赛",
+    "category": "学科竞赛",
+    "type": "通信技术",
+    "url": "https://dtcup.dtxiaotangren.com",
+    "display": "大唐杯",
+    "directoryNo": 41
+  },
+  {
+    "id": "c42",
+    "name": "华为ICT大赛",
+    "category": "企业挑战",
+    "type": "信息技术",
+    "url": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85131973",
+    "display": "华为ICT大赛",
+    "directoryNo": 42
+  },
+  {
+    "id": "c43",
+    "name": "全国大学生嵌入式芯片与系统设计竞赛",
+    "category": "学科竞赛",
+    "type": "嵌入式系统",
+    "url": "https://www.socchina.net/wx/inform?value=3",
+    "display": "嵌入式芯片大赛",
+    "directoryNo": 43
+  },
+  {
+    "id": "c44",
+    "name": "全国大学生生命科学竞赛(CULSC)",
+    "category": "学科竞赛",
+    "type": "生命科学",
+    "url": "https://www.culsc.cn/#/",
+    "display": "生命科学竞赛",
+    "directoryNo": 44
+  },
+  {
+    "id": "c45",
+    "name": "全国大学生物理实验竞赛",
+    "category": "学科竞赛",
+    "type": "物理竞赛",
+    "url": "https://wlsycx.moocollege.com/",
+    "display": "物理实验竞赛",
+    "directoryNo": 45
+  },
+  {
+    "id": "c46",
+    "name": "国际高校BIM毕业设计创新大赛",
+    "category": "学科竞赛",
+    "type": "建筑设计",
+    "url": "http://gxbsxs.glodonedu.com/",
+    "display": "BIM毕业设计",
+    "directoryNo": 46
+  },
+  {
+    "id": "c47",
+    "name": "全国高校商业精英挑战赛",
+    "category": "学科竞赛",
+    "type": "商业管理",
+    "url": "http://cubec.org.cn/",
+    "display": "商业精英挑战赛",
+    "directoryNo": 47
+  },
+  {
+    "id": "c48",
+    "name": "\"学创杯\"全国大学生创业综合模拟大赛",
+    "category": "学科竞赛",
+    "type": "创业模拟",
+    "url": "http://www.bster.cn/cyds/index",
+    "display": "学创杯",
+    "directoryNo": 48
+  },
+  {
+    "id": "c49",
+    "name": "中国高校智能机器人创意大赛",
+    "category": "学科竞赛",
+    "type": "机器人",
+    "url": "https://www.robotcontest.cn/",
+    "display": "智能机器人创意",
+    "directoryNo": 49
+  },
+  {
+    "id": "c50",
+    "name": "中国好创意暨全国数字艺术设计大赛",
+    "category": "创意设计",
+    "type": "艺术设计",
+    "url": "https://www.cdec.org.cn/",
+    "display": "中国好创意",
+    "directoryNo": 50
+  },
+  {
+    "id": "c51",
+    "name": "中国机器人及人工智能大赛",
+    "category": "学科竞赛",
+    "type": "人工智能",
+    "url": "https://www.caairobot.com/",
+    "display": "机器人及AI大赛",
+    "directoryNo": 51
+  },
+  {
+    "id": "c52",
+    "name": "全国大学生节能减排社会实践与科技竞赛",
+    "category": "学科竞赛",
+    "type": "节能环保",
+    "url": "http://www.jienengjianpai.org/",
+    "display": "节能减排大赛",
+    "directoryNo": 52
+  },
+  {
+    "id": "c53",
+    "name": "\"21世纪杯\"全国英语演讲比赛",
+    "category": "学科竞赛",
+    "type": "语言能力",
+    "url": "https://contest.i21st.cn/college/article/index.html",
+    "display": "21世纪杯",
+    "directoryNo": 53,
+    "home": "https://contest.i21st.cn/college/"
+  },
+  {
+    "id": "c54",
+    "name": "iCAN大学生创新创业大赛",
+    "category": "学科竞赛",
+    "type": "创新设计",
+    "url": "http://www.g-ican.com/home/index",
+    "display": "iCAN",
+    "directoryNo": 54
+  },
+  {
+    "id": "c55",
+    "name": "\"工行杯\"全国大学生金融科技创新大赛",
+    "category": "企业挑战",
+    "type": "金融科技",
+    "url": "https://www.gonghangbei.com/index/Lists/index.html?id=3",
+    "display": "工行杯",
+    "directoryNo": 55,
+    "home": "https://www.gonghangbei.com/"
+  },
+  {
+    "id": "c56",
+    "name": "中华经典诵写讲大赛",
+    "category": "学科竞赛",
+    "type": "语言文化",
+    "url": "https://jdsxj.eduyun.cn/",
+    "display": "中华经典诵写讲",
+    "directoryNo": 56
+  },
+  {
+    "id": "c57",
+    "name": "\"外教社杯\"全国高校学生跨文化能力大赛",
+    "category": "学科竞赛",
+    "type": "语言能力",
+    "url": "https://ict.sflep.com/index.php?m=content&c=index&a=lists&catid=15",
+    "display": "外教社杯",
+    "directoryNo": 57
+  },
+  {
+    "id": "c58",
+    "name": "百度之星程序设计大赛",
+    "category": "企业挑战",
+    "type": "程序设计",
+    "url": "https://www.matiji.net/exam/baiduzhixing",
+    "display": "百度之星",
+    "directoryNo": 58,
+    "home": "https://star.baidu.com/"
+  },
+  {
+    "id": "c59",
+    "name": "全国大学生工业设计大赛",
+    "category": "创意设计",
+    "type": "工业设计",
+    "url": "https://www.cuidc.net/#/",
+    "display": "工业设计大赛",
+    "directoryNo": 59
+  },
+  {
+    "id": "c60",
+    "name": "全国大学生水利创新设计大赛",
+    "category": "学科竞赛",
+    "type": "水利工程",
+    "url": "https://sljzw.hhu.edu.cn/",
+    "display": "水利创新设计",
+    "directoryNo": 60
+  },
+  {
+    "id": "c61",
+    "name": "全国大学生化工实验大赛",
+    "category": "学科竞赛",
+    "type": "化工",
+    "url": "http://www.cteic.com/higherEducation-199.html",
+    "display": "化工实验大赛",
+    "directoryNo": 61
+  },
+  {
+    "id": "c62",
+    "name": "全国大学生化学实验创新设计大赛",
+    "category": "学科竞赛",
+    "type": "化学",
+    "url": "https://cid.nju.edu.cn/",
+    "display": "化学实验创新",
+    "directoryNo": 62
+  },
+  {
+    "id": "c63",
+    "name": "全国大学生计算机系统能力大赛",
+    "category": "学科竞赛",
+    "type": "计算机系统",
+    "url": "https://compiler.educg.net/#/",
+    "display": "计算机系统能力",
+    "directoryNo": 63
+  },
+  {
+    "id": "c64",
+    "name": "全国大学生花园设计建造竞赛",
+    "category": "创意设计",
+    "type": "园林设计",
+    "url": "http://www.lalavision.com/hysjjzjs",
+    "display": "花园设计建造",
+    "directoryNo": 64
+  },
+  {
+    "id": "c65",
+    "name": "全国大学生物联网设计竞赛",
+    "category": "企业挑战",
+    "type": "物联网",
+    "url": "https://iot.sjtu.edu.cn/",
+    "display": "物联网设计",
+    "directoryNo": 65,
+    "home": "https://iot.sjtu.edu.cn/"
+  },
+  {
+    "id": "c66",
+    "name": "全国大学生信息安全与对抗技术竞赛",
+    "category": "学科竞赛",
+    "type": "信息安全",
+    "url": "https://www.isclab.org.cn/category/iscc/",
+    "display": "信息安全与对抗",
+    "directoryNo": 66,
+    "home": "https://www.isclab.org.cn/"
+  },
+  {
+    "id": "c67",
+    "name": "全国大学生测绘学科创新创业智能大赛",
+    "category": "学科竞赛",
+    "type": "测绘",
+    "url": "http://smt.whu.edu.cn/index.htm",
+    "display": "测绘学科创新",
+    "directoryNo": 67
+  },
+  {
+    "id": "c68",
+    "name": "全国大学生统计建模大赛",
+    "category": "学科竞赛",
+    "type": "统计学",
+    "url": "http://tjjmds.ai-learning.net",
+    "display": "统计建模大赛",
+    "directoryNo": 68
+  },
+  {
+    "id": "c69",
+    "name": "全国大学生能源经济学术创意大赛",
+    "category": "学科竞赛",
+    "type": "能源经济",
+    "url": "http://energy.qibebt.ac.cn/eneco/contribution/index.html",
+    "display": "能源经济学术",
+    "directoryNo": 69
+  },
+  {
+    "id": "c70",
+    "name": "全国大学生基础医学创新研究暨实验设计论坛",
+    "category": "学科竞赛",
+    "type": "医学",
+    "url": "http://www.jcyxds.com/",
+    "display": "基础医学创新",
+    "directoryNo": 70
+  },
+  {
+    "id": "c71",
+    "name": "全国大学生数字媒体科技作品及创意竞赛",
+    "category": "创意设计",
+    "type": "数字媒体",
+    "url": "https://www.cmit.cn/",
+    "display": "数字媒体科技",
+    "directoryNo": 71
+  },
+  {
+    "id": "c72",
+    "name": "全国本科院校税收风险管控案例大赛",
+    "category": "学科竞赛",
+    "type": "财税",
+    "url": "https://ssfkds.moocollege.com/",
+    "display": "税收风险管控",
+    "directoryNo": 72
+  },
+  {
+    "id": "c73",
+    "name": "全国企业模拟竞赛大赛",
+    "category": "学科竞赛",
+    "type": "企业管理",
+    "url": "http://www.ibizsim.cn/",
+    "display": "企业模拟竞赛",
+    "directoryNo": 73
+  },
+  {
+    "id": "c74",
+    "name": "全国高等院校数智化企业经营沙盘大赛",
+    "category": "学科竞赛",
+    "type": "企业管理",
+    "url": "http://www.ccca.org.cn/",
+    "display": "数智化企业沙盘",
+    "directoryNo": 74
+  },
+  {
+    "id": "c75",
+    "name": "全国数字建筑创新应用大赛",
+    "category": "学科竞赛",
+    "type": "建筑",
+    "url": "https://www.ccen.com.cn/xhgz/gzdt1.htm",
+    "display": "数字建筑创新",
+    "directoryNo": 75,
+    "home": "https://www.ccen.com.cn/"
+  },
+  {
+    "id": "c76",
+    "name": "全球校园人工智能算法精英大赛",
+    "category": "企业挑战",
+    "type": "人工智能",
+    "url": "https://www.aicomp.cn/notice-1",
+    "display": "AI算法精英",
+    "directoryNo": 76,
+    "home": "https://www.aicomp.cn/"
+  },
+  {
+    "id": "c77",
+    "name": "国际大学生智能农业装备创新大赛",
+    "category": "学科竞赛",
+    "type": "农业工程",
+    "url": "http://uiaec.ujs.edu.cn",
+    "display": "智能农业装备",
+    "directoryNo": 77
+  },
+  {
+    "id": "c78",
+    "name": "\"科云杯\"全国大学生财会职业能力大赛",
+    "category": "企业挑战",
+    "type": "财会",
+    "url": "http://match.xmkeyun.com.cn/",
+    "display": "科云杯",
+    "directoryNo": 78
+  },
+  {
+    "id": "c79",
+    "name": "世界职业院校技能大赛",
+    "category": "学科竞赛",
+    "type": "职业技能",
+    "url": "https://www.vcsc.org.cn/",
+    "display": "世界职业院校赛",
+    "directoryNo": 79
+  },
+  {
+    "id": "c80",
+    "name": "全国大学生机器人大赛-RoboTac",
+    "category": "学科竞赛",
+    "type": "机器人",
+    "url": "http://www.robotac.cn",
+    "display": "RoboTac",
+    "directoryNo": 80
+  },
+  {
+    "id": "c81",
+    "name": "世界技能大赛",
+    "category": "学科竞赛",
+    "type": "职业技能",
+    "url": "https://worldskills.org/media/news/tag/ws-competitions/",
+    "display": "世界技能大赛",
+    "directoryNo": 81,
+    "home": "https://worldskills.org/"
+  },
+  {
+    "id": "c82",
+    "name": "世界技能大赛中国选拔赛",
+    "category": "学科竞赛",
+    "type": "职业技能",
+    "url": "http://worldskillschina.mohrss.gov.cn/sszx/tzwj/",
+    "display": "世界技能大赛选拔",
+    "directoryNo": 82,
+    "home": "http://worldskillschina.mohrss.gov.cn/"
+  },
+  {
+    "id": "c83",
+    "name": "一带一路暨金砖国家技能发展与技术创新大赛",
+    "category": "学科竞赛",
+    "type": "职业技能",
+    "url": "http://www.bricsfuture.org.cn/t/24.html",
+    "display": "一带一路技能赛",
+    "directoryNo": 83,
+    "home": "http://www.brskills.com/"
+  },
+  {
+    "id": "c84",
+    "name": "码蹄杯全国职业院校程序设计大赛",
+    "category": "学科竞赛",
+    "type": "程序设计",
+    "url": "https://www.matiji.net/matibei",
+    "display": "码蹄杯",
+    "directoryNo": 84
+  },
+  {
+    "id": "hackmit",
+    "name": "HackMIT",
+    "category": "黑客松",
+    "type": "大学生创新开发",
+    "url": "https://hackmit.org/",
+    "display": "HackMIT"
+  },
+  {
+    "id": "hacknorth",
+    "name": "Hack the North",
+    "category": "黑客松",
+    "type": "学生技术开发",
+    "url": "https://hackthenorth.com/",
+    "display": "Hack the North"
+  },
+  {
+    "id": "ugnas",
+    "name": "绿联 AI NAS 黑客松",
+    "category": "黑客松",
+    "type": "产品开发",
+    "url": "https://hackathon.ugnas.com/index.php",
+    "display": "UGREEN"
+  },
+  {
+    "id": "blue-tech",
+    "name": "第十八届蓝桥杯 · 软件、电子、人工智能与鸿蒙应用开发",
+    "category": "学科竞赛",
+    "type": "程序设计",
+    "url": "https://x-static.lanqiao.cn/upload/202610/courseimg/bba5ad62-84ee-40be-bb68-362924f64470.pdf",
+    "home": "https://dasai.lanqiao.cn/",
+    "track": "软件赛、电子赛、人工智能",
+    "display": "蓝桥杯"
+  },
+  {
+    "id": "blue-design",
+    "name": "第十八届蓝桥杯 · 视觉艺术设计与数字科技创新",
+    "category": "创意设计",
+    "type": "数字设计",
+    "url": "https://x-static.lanqiao.cn/upload/202610/courseimg/bba5ad62-84ee-40be-bb68-362924f64470.pdf",
+    "home": "https://dasai.lanqiao.cn/",
+    "track": "视觉艺术设计赛、数字科技创新赛",
+    "display": "蓝桥杯"
+  },
+  {
+    "id": "blue-ip",
+    "name": "第十八届蓝桥杯 · 赛事主视觉与 IP 文创设计",
+    "category": "创意设计",
+    "type": "视觉传达",
+    "url": "https://x-static.lanqiao.cn/upload/202610/courseimg/bba5ad62-84ee-40be-bb68-362924f64470.pdf",
+    "home": "https://dasai.lanqiao.cn/",
+    "track": "蓝桥杯大赛主视觉与赛事IP文创设计",
+    "display": "蓝桥杯"
+  }
+]

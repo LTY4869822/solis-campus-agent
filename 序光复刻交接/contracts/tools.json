@@ -1,0 +1,74 @@
+[
+  {
+    "name": "read_context",
+    "parameters": "",
+    "returns": "dict",
+    "help": "Read the current student's supplied profile, memory, sample dashboards and recent conversation."
+  },
+  {
+    "name": "remember_preference",
+    "parameters": "text: str",
+    "returns": "dict",
+    "help": "Save one preference the student explicitly asked to remember across chats. Quote their exact words."
+  },
+  {
+    "name": "list_files",
+    "parameters": "",
+    "returns": "list[dict]",
+    "help": "List available uploads and produced files in this conversation, newest first within each category."
+  },
+  {
+    "name": "search_competitions",
+    "parameters": "query: str='', scope: Literal['catalog', 'saved', 'planned']='catalog', limit: int=8, status: Literal['all', 'upcoming', 'open', 'closed', 'unknown']='all', group: str='', after: str='', before: str='', offset: int=0",
+    "returns": "dict",
+    "help": "Search Fieldwork's monitored local competition catalog, bookmarks or participation plan.\nSearch by a short name, category or event ID. Deadlines retain edition, group, source and verification time.\nUse YYYY-MM-DD after/before, group (e.g. 本科), status upcoming for a future deadline or open for a known opening.\nInspect coverage and next_offset. Upcoming deadlines alone do not establish eligibility."
+  },
+  {
+    "name": "search_social_events",
+    "parameters": "query: str='', platform: Literal['', 'wechat', 'douyin', 'x', 'organizer']='', category: str=''",
+    "returns": "dict",
+    "help": "Find recently detected student competition posts by category. Social posts are unverified leads.\nInclude the original post link and distinguish qualification evidence from official deadlines."
+  },
+  {
+    "name": "find_hackathons",
+    "parameters": "keyword: str='', limit: int=3",
+    "returns": "dict",
+    "help": "Look up open Devpost hackathons and read their event pages. Use an empty keyword for a broad search.\nThe event summary is public source material. Submission deadlines and eligibility must be quoted from it."
+  },
+  {
+    "name": "read_file",
+    "parameters": "file_id: str, offset: int=0",
+    "returns": "dict",
+    "help": "Read up to 12000 characters from a listed file. Continue at next_offset when present."
+  },
+  {
+    "name": "summarize_csv",
+    "parameters": "file_id: str, value_column: str, group_column: str=''",
+    "returns": "dict",
+    "help": "Calculate count, sum, minimum, maximum and mean of one numeric CSV column, optionally per group."
+  },
+  {
+    "name": "write_artifact",
+    "parameters": "filename: str, content: str",
+    "returns": "dict",
+    "help": "Save a downloadable file. Use Markdown content for .docx, CSV rows with a header for .xlsx.\nPlain .md, .txt, .csv, .json and .ics are also supported. The server creates real Office binaries."
+  },
+  {
+    "name": "list_tasks",
+    "parameters": "",
+    "returns": "list[dict]",
+    "help": "Read recent real tasks across the student's learning, competition and career spaces."
+  },
+  {
+    "name": "join_competition",
+    "parameters": "event_id: str",
+    "returns": "dict",
+    "help": "Add a competition to the signed-in student's actual Fieldwork plan, on explicit request."
+  },
+  {
+    "name": "add_tasks",
+    "parameters": "domain: Literal['study', 'contest', 'career'], titles: list[str], event_id: str='', due_at: str='', remind_at: str=''",
+    "returns": "dict",
+    "help": "Add requested tasks to a real domain dashboard. Only use when the user asks to create or schedule tasks."
+  }
+]

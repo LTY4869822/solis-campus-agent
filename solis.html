@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202623"><title>序光 Solis · 个人工作台</title>
+<script src="assets/icons.js"></script>
+<script src="assets/marked.umd.js"></script>
+<script src="assets/solis-markdown.js"></script>
+<link rel="stylesheet" href="assets/solis-answer.css">
+<style>
+@font-face{font-family:DM;src:url("assets/dm-sans.woff2") format("woff2");font-display:swap}
+:root{font-family:DM,"Microsoft YaHei","PingFang SC",sans-serif;color:#24332f;--ink:#1f302b;--muted:#586b62;--mint:#aee5c4;--rail:252px;--edge:rgba(255,255,255,.77);font-size:14px}
+*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#c7d4cc}button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}button,a,input,select,textarea{outline-offset:4px}button:focus-visible,a:focus-visible{outline:2px solid #488a6e}button{transition:background .18s,color .18s,transform .18s,box-shadow .18s}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}svg.icon{width:19px;height:19px;display:inline-block;vertical-align:middle;flex:none;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}[hidden]{display:none!important}
+.wallpaper{position:fixed;inset:-8px;background:#d8e6e0 url("assets/optical-surface.webp") center center/cover;filter:blur(3px) saturate(.74);pointer-events:none}
+.frame{position:relative;display:flex;height:100%;padding:14px;gap:8px;isolation:isolate}
+.rail{position:relative;z-index:4;display:flex;flex-direction:column;flex:0 0 var(--rail);width:var(--rail);padding:24px 16px 12px;border:1px solid #ffffff35;border-radius:23px;color:#e4eae5;background:linear-gradient(146deg,#202824f5 0%,#111814ef 55%,#28332ee8);box-shadow:inset 0 1px 0 #ffffff17,0 8px 26px #1b352a21;backdrop-filter:blur(24px) saturate(.7);-webkit-backdrop-filter:blur(24px) saturate(.7);transition:width .25s,flex-basis .25s}
+.brand{display:flex;align-items:center;gap:11px;padding:0 4px;margin-bottom:37px;height:31px;white-space:nowrap}.brand strong{font-size:19px;font-weight:650;letter-spacing:2px}.brand small{font-size:12px;letter-spacing:1.2px;color:#b4c0b8;margin-left:4px}.sigil{display:inline-block;position:relative;width:31px;height:31px;flex:none;transform:rotate(-28deg)}.sigil i{position:absolute;inset:2px 10px;border:1.6px solid currentColor;border-radius:50%;transform:rotate(0)}.sigil i:nth-child(2){transform:rotate(45deg)}.sigil i:nth-child(3){transform:rotate(90deg)}.sigil i:nth-child(4){transform:rotate(135deg)}.brand .sigil{color:#c9f2d8}
+.ico{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:9px;flex:none}.ico:hover{background:#6279671a}.rail .ico:hover{background:#ffffff16}.brand .ico{margin-left:auto;color:#a9b7ad}.row{display:flex;align-items:center;gap:11px;min-height:37px;width:100%;padding:7px 10px;text-align:left;border-radius:9px;color:#dfe7e0;font-size:13px}.row:hover,.rail .selected{background:#ffffff10;color:white}.row span.name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.newchat{min-height:42px;margin-bottom:5px;background:linear-gradient(115deg,#d2edd5,#a8d6bd);color:#193328;font-weight:650;border:1px solid #e2f5e198;box-shadow:0 3px 12px #0c130e22,inset 0 1px 0 #ffffff73}.newchat,.newchat:hover{background-color:#c4e4cd}.newchat:hover{background-image:linear-gradient(115deg,#d9f1dd,#b8e0c8);color:#153928}.newchat kbd{font:11px DM;color:#486756}.sidebody{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#555f55 transparent;min-height:0}.group{margin:29px 0 7px;padding:0 10px;display:flex;align-items:center;gap:7px;color:#9eafa4;font-size:11px;letter-spacing:.12em}.group .icon{width:12px;height:12px}.row .icon{width:16px;height:16px}.row .tone0{color:#b9d9a9}.row .tone1{color:#e5c6a6}.row .tone2{color:#bdc7e3}
+.folder-row .disclosure{width:12px;height:12px;color:#b0bfb6;transition:transform .16s}.folder-row[aria-expanded=true] .disclosure{transform:rotate(90deg)}.folder-chats{margin:2px 0 6px 17px;padding-left:5px;border-left:1px solid #ffffff25}.folder-chats .row{min-height:32px;font-size:12px}.folder-chats .row .icon{width:14px;height:14px}
+.chatline{display:flex;align-items:center;border-radius:9px}.chatline:hover{background:#ffffff0c}.chatline.selected{background:#ffffff14;box-shadow:inset 2px 0 #acd7ba}.chatline.selected>.row{background:transparent;color:#f5faf5}.chatline>.row{min-width:0;flex:1}.chatline .pinBtn{color:#b2c2b8;opacity:0;width:25px;height:27px}.chatline:hover .pinBtn,.chatline:focus-within .pinBtn{opacity:1}.pinBtn .icon{width:13px;height:13px}.railfoot{border-top:1px solid #ffffff1c;margin-top:14px;padding:14px 4px 2px;display:flex;align-items:center;gap:11px;text-align:left;color:#eef3ee;width:100%}.avatar{height:35px;width:35px;display:grid;place-items:center;flex:none;border-radius:50%;background:linear-gradient(145deg,#e3eccf,#adcbb2 47%,#7eaaa2);color:#223a31;font-weight:650;font-family:DM,"Microsoft YaHei",sans-serif}.railfoot b,.railfoot small{display:block}.railfoot b{font-weight:550;font-size:13px}.railfoot small{color:#a4b3a9;font-size:11px;margin-top:3px}.railfoot>.icon{margin-left:auto;width:16px}.grip{position:absolute;right:-6px;top:28px;bottom:28px;width:10px;cursor:col-resize;touch-action:none}.grip:hover:after{content:"";display:block;position:absolute;inset:15% 3px;background:#83ad99;border-radius:5px}
+.mini{display:none}.collapsed .rail{width:64px;flex-basis:64px;padding-inline:9px}.collapsed .brand{padding:0;justify-content:center;margin-bottom:32px}.collapsed .brand>strong,.collapsed .brand>small,.collapsed .brand>.sigil,.collapsed .fullside,.collapsed .railfoot>.ident,.collapsed .railfoot>.icon,.collapsed .grip{display:none}.collapsed .brand .ico{margin:0}.collapsed .mini{display:grid;gap:9px;justify-items:center}.collapsed .railfoot{justify-content:center;padding-inline:0}.dragging .rail{transition:none}
+.main{min-width:0;position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--edge);border-radius:23px;background:linear-gradient(121deg,#f4faf6b8,#f2f8f45c 54%,#e2ece85c);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:inset 0 1px 0 #fff9,0 6px 28px #3a554816}
+.topbar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 30px;border-bottom:1px solid #637a691c;background:#f9fcf72e;z-index:2}.nav{display:flex;align-items:center;gap:5px}.nav button,.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 15px;border-radius:10px;font-weight:550;font-size:13px;white-space:nowrap;color:#52645a}.nav button.active{background:#25382f;color:#f1fcf4;box-shadow:inset 0 1px 1px #ffffff35}.nav button:hover:not(.active),.pill:hover{background:#fff8}.nav .icon,.pill .icon{width:16px;height:16px}.pill{border:1px solid #687c6d38;background:#f9fcf657;border-radius:20px;height:32px;padding:0 12px}.pill.on{background:#e2f2e5}.topright{display:flex;align-items:center;gap:8px}.mobile-trigger{display:none}.sample{font-size:12px;color:#53665b}
+.view{min-height:0;flex:1;display:flex;position:relative}.chat{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;min-height:0}.messages{align-self:stretch;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:0 clamp(16px,5%,70px)}.messages.has{background:linear-gradient(#f4faf454,#f5faf885)}.stream{max-width:730px;margin:auto;padding:42px 0 16px}.entry{margin:0 0 26px;line-height:1.85;font-size:14px}.entry.user{text-align:right}.bubble{white-space:pre-wrap;word-break:break-word}.entry.user .bubble{display:inline-block;text-align:left;border-radius:16px 16px 5px 16px;background:#e0eae1e6;border:1px solid #526c5c1f;padding:9px 17px}.speaker{display:flex;gap:7px;align-items:center;font-weight:650;margin-bottom:6px}.speaker .sigil{transform:scale(.74) rotate(-28deg);width:29px;height:29px;color:#35664f}.doclink{display:flex;align-items:center;gap:10px;border:1px solid #839a873e;background:#f9fcf4c7;border-radius:12px;padding:12px 15px;margin-top:12px;font-size:13px}.doclink>.icon:last-child{margin-left:15px}
+.composerwrap{width:min(780px,87%);margin:20px auto 20px;flex:none}.composer{background:linear-gradient(115deg,#fffffff0,#fafff9b8);border:1px solid #fffe;border-radius:23px;box-shadow:0 12px 32px #45695421,0 2px 6px #31483c12,inset 0 -1px 0 #9cb6a433;padding:14px 16px 12px;transition:box-shadow .2s,transform .2s}.composer:focus-within,:root[data-state=hover] .composer{box-shadow:0 14px 38px #52756235,0 0 0 2px #75a68b70}.composer textarea{width:100%;resize:none;border:0;outline:0;background:transparent;min-height:39px;height:43px;line-height:1.6;padding:3px 5px;font-size:15px}.composer textarea::placeholder{color:#64746b}.tools{display:flex;align-items:center;gap:8px}.tools .ico{background:#eff4ed;border:1px solid #344c3821;border-radius:50%}.modelbtn{display:flex;align-items:center;gap:7px;font-size:12px;color:#4c6053;min-height:31px;padding:0 8px;border-radius:8px}.modelbtn:hover{background:#e7efe7}.modelbtn .icon{width:15px;height:15px}.tools .send{margin-left:auto;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#233d2e;color:#fff}.send:disabled{background:#526b59;opacity:.78}.send:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 4px 12px #31533c35}.send .icon{width:18px}.hint{display:flex;justify-content:space-between;gap:8px;color:#53665a;font-size:10px;letter-spacing:.05em;padding:9px 7px 0}.hint span{display:flex;align-items:center;gap:5px}.hint .icon{width:12px;height:12px}
+.artifact{flex:0 0 clamp(290px,33%,460px);height:100%;overflow:auto;background:linear-gradient(130deg,#f8fcf5ed,#f0f6eddb);border-left:1px solid #829b873d;padding:24px 22px;animation:slide .27s ease-out}.arthead,.sectionhead,.metrichead{display:flex;align-items:center;justify-content:space-between;gap:12px}.arthead{font-size:13px;color:#56675b;border-bottom:1px solid #64786426;padding-bottom:13px}.arthead span{display:flex;gap:8px;align-items:center}.arthead .icon{width:16px}.sheet{background:#fffaf0bd;border:1px solid #344e371c;border-radius:13px;padding:22px 20px;box-shadow:0 6px 18px #3e53360c;margin:18px 0}.sheet h2{font-size:21px;margin:0 0 18px}.sheet h3{font-size:14px;margin:18px 0 5px}.sheet p{font-size:13px;line-height:1.85;color:#4d6053;margin:0;white-space:pre-wrap}.emptytext{color:#64766b;line-height:1.8}.attachment{display:flex;align-items:center;gap:5px;max-width:100%;font-size:12px;background:#eaf1e9;padding:3px 10px;border-radius:9px;width:max-content}.attachment button{font-size:16px}
+.scrollview{display:block;overflow:auto;flex:1;min-width:0}.interior{width:min(1160px,100%);margin:0 auto;padding:clamp(20px,3vw,44px);animation:appear .25s ease-out}.hero{position:relative;isolation:isolate;overflow:hidden;color:#f6faf4;background:#172a20;min-height:175px;border-radius:18px;padding:27px 30px;display:flex;align-items:end}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--photo);background-size:cover;background-position:center}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101e18f2,#12221bc9 30%,#12221b03 83%)}.hero h1,.profilehead h1{font-size:clamp(26px,3.1vw,42px);letter-spacing:-.05em;line-height:1.2;margin:0 0 7px;font-weight:600}.hero p{margin:0;color:#d3e0d6;font-size:13px}.hero .enter{margin-top:20px}.enter,.primary{display:inline-flex;align-items:center;gap:8px;border-radius:9px;background:#d2ead7;color:#1b3826;padding:9px 13px;font-weight:600;font-size:12px}.enter:hover,.primary:hover{background:#bfe4c9;transform:translateY(-1px)}.enter .icon,.primary .icon{width:15px;height:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}.tile,.card{border-radius:16px;border:1px solid #ffffffd9;background:linear-gradient(130deg,#f9fcf5d9,#f8fcf7a1);box-shadow:inset 0 -1px 0 #728c741a,0 3px 12px #2f4e3208}.tile{padding:16px 19px}.metrichead{font-size:12px;color:#53655a}.metrichead .icon{color:#667e6c;width:16px;height:16px}.number{display:flex;align-items:baseline;gap:6px;margin-top:5px;font-size:clamp(28px,3vw,42px);letter-spacing:-.06em;line-height:1.1;font-weight:530}.number small{font-size:12px;color:#52695a;letter-spacing:0}.duo{display:grid;grid-template-columns:1.12fr 1fr;gap:14px}.card{padding:20px}.sectionhead h2,.card h2{font-size:16px;margin:0;font-weight:620}.sectionhead>small{font-size:11px;color:#56695b}.ranges{display:flex;gap:3px;padding:2px;border-radius:7px;background:#49614e0c}.ranges button{font-size:11px;padding:4px 9px;border-radius:5px;color:#526455}.ranges button.active{background:#fff;color:#23392b;box-shadow:0 1px 3px #2c462717}.plot{height:137px;display:flex;align-items:stretch;gap:clamp(5px,1.3vw,18px);padding:8px 6px 0;position:relative;margin-top:13px}.plot:before{content:"";position:absolute;inset:8px 0 19px;background:repeating-linear-gradient(to top,#72937e37 0 1px,transparent 1px 33.33%);pointer-events:none}.barcol{z-index:1;flex:1;display:flex;align-items:center;justify-content:end;flex-direction:column;position:relative}.bar{width:min(100%,29px);height:var(--h);background:linear-gradient(#a4c3b1,#719b84);border-radius:5px 5px 1px 1px;min-height:2px;animation:grow .35s ease-out;transform-origin:bottom}.barcol:last-child .bar{background:linear-gradient(#547f67,#385744)}.barcol small{font-size:10px;color:#56675a;padding-top:5px}.barcol em{position:absolute;top:-3px;font:11px DM;background:#25392c;color:white;border-radius:4px;padding:2px 5px;opacity:0;transition:opacity .18s}.barcol:hover em,.barcol:focus em{opacity:1}.activity{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #68876c24}.activity:last-child{border:0;padding-bottom:2px}.activity>.ico{width:33px;height:33px;background:#e3ece1;color:#46664e}.activity b,.activity small{display:block}.activity b{font-size:13px;font-weight:550}.activity small{font-size:11px;color:#617166;margin-top:4px}.activity time{margin-left:auto;font-size:12px;color:#5b6a60}
+.profilehead{display:flex;align-items:center;gap:16px;margin-bottom:22px}.profilehead .avatar{width:56px;height:56px;font-size:22px;border:1px solid #fff}.profilehead h1{font-size:26px;margin-bottom:4px}.profilehead p{color:#52665a;margin:0;font-size:12px}.formcard{max-width:840px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:19px 0}.field{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:550}.field input,.field select,.field textarea,.dialog input,.dialog select{width:100%;min-height:38px;border:1px solid #738d753f;border-radius:8px;background:#fbfdf8c9;padding:8px 10px;color:#24382c}.field textarea{resize:vertical;min-height:71px}.span2{grid-column:1/-1}.primary{background:#274231;color:#fff}.primary:hover{background:#385f45}.toggle{border-radius:30px;background:#a5afa7;width:39px;height:23px;position:relative}.toggle:after{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .2s}.toggle.on{background:#3f7553}.toggle.on:after{transform:translateX(16px)}.memoryrow{display:flex;align-items:center;gap:10px;border-top:1px solid #627f6326;padding:12px 0;font-size:13px}.memoryrow small{margin-left:auto;font-size:11px;color:#637767}.psub{color:#5b6d60;line-height:1.7;font-size:13px}.dialog{width:min(410px,calc(100% - 28px));border:1px solid #fffe;border-radius:19px;padding:22px;color:#233b2a;background:#f2f7efed;box-shadow:0 20px 80px #152e2333;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.dialog::backdrop{background:#13281f66;backdrop-filter:blur(4px)}.dialog h2{font-size:19px;margin:0}.dialog .field{margin:18px 0}.dialog p{color:#526858;font-size:13px;line-height:1.8}.actions{display:flex;justify-content:end;gap:7px;margin-top:17px}.toast{position:fixed;bottom:28px;left:50%;z-index:8;transform:translateX(-50%);max-width:85vw;background:#1e3128;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;box-shadow:0 4px 20px #24382c26}.mobiletabs,.shade{display:none}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@keyframes slide{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}@keyframes grow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@media(min-width:1550px){.composerwrap{margin-bottom:32px}.hero{min-height:215px}.interior{padding:44px}}
+@media(max-width:940px){:root{--rail:218px}.frame{padding:8px;gap:6px}.rail,.main{border-radius:18px}.topbar{padding:0 18px}.interior{padding:22px}.duo{grid-template-columns:1fr}.composerwrap{width:90%}.artifact{position:absolute;inset:0 0 0 auto;width:min(380px,85%);z-index:3;box-shadow:-10px 0 40px #273b291a;background:#f2f7ef}.rail{padding-inline:12px}}
+@media(max-width:680px){.frame{padding:0;gap:0}.main{border-radius:0;border:0}.rail,.collapsed .rail{position:fixed;inset:6px auto 6px 6px;width:min(278px,85vw);transform:translateX(-110%);transition:transform .24s ease;z-index:6}.mobile-open .rail{transform:none}.mobile-open .shade{display:block;position:fixed;inset:0;background:#20372755;z-index:5}.mobile-trigger{display:inline-grid}.topbar{min-height:58px;padding:0 9px;gap:3px}.nav{gap:0}.nav button{padding:0 9px;font-size:12px}.nav .icon{width:14px}.topright{margin-left:auto}.topright .pill{font-size:12px;padding:0 9px}.composerwrap{width:calc(100% - 22px);margin:10px auto max(12px,env(safe-area-inset-bottom))}.composer{border-radius:17px;padding:12px}.hint{font-size:9px}.grip{display:none}.interior{padding:15px}.mobiletabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.mobiletabs .pill{font-size:12px}.mobiletabs .pill.on{background:#2b4434;color:#fff}.hero{min-height:165px;padding:23px}.stats{gap:6px;margin:9px 0}.tile{padding:12px 9px;border-radius:12px}.metrichead{font-size:11px}.metrichead>.icon{display:none}.number{font-size:28px}.duo{gap:9px}.card{padding:16px}.stream{padding-top:22px}.fieldgrid{grid-template-columns:1fr}.span2{grid-column:auto}.artifact{width:min(390px,95%)}.arthead{padding-bottom:6px}.entry{font-size:13px}.profilehead{margin:8px 0 18px}.sample{font-size:10px}.collapsed .brand>.sigil,.collapsed .brand>strong,.collapsed .brand>small,.collapsed .fullside,.collapsed .railfoot>.ident{display:revert}.collapsed .mini{display:none}.collapsed .brand,.collapsed .railfoot{justify-content:initial}.collapsed .brand .ico{margin-left:auto}.chatline .pinBtn{opacity:.85}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce){.rail{background:#1e2721}.main{background:#e7eee8}.composer,.card,.tile,.dialog,.artifact{background:#f5f8f1}.wallpaper{display:none}}
+@supports not (backdrop-filter:blur(1px)){.rail{background:#202823}.main{background:#e9f1e8f0}}
+:root[data-solid] .rail{background:#1e2721}:root[data-solid] .main{background:#e7eee8}:root[data-solid] .composer,:root[data-solid] .card{background:#f5f8f1}
+.rail{isolation:isolate;background:linear-gradient(145deg,rgba(24,27,26,.95),rgba(13,17,16,.93) 52%,rgba(24,31,28,.93))}
+.rail:before{content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;border-radius:inherit;background:url("assets/optical-surface.webp") 78% 100% / auto 68% no-repeat;filter:grayscale(1);opacity:.12;mask-image:linear-gradient(150deg,transparent 42%,#000 100%)}
+.rail .brand small{font-weight:550;letter-spacing:1.5px}.barcol em{white-space:nowrap}
+@media(prefers-reduced-transparency:reduce){.rail{background:#1b201d}.rail:before{display:none}}
+@media(max-width:680px){.frame:not(.mobile-open) .rail{visibility:hidden}.mobile-open .rail{visibility:visible}}
+.runblock{margin:7px 0;color:#4d6356;font-size:12px}.runblock:empty{display:none}.progressline{display:inline-flex;align-items:center;gap:7px}.progressline:before{content:"";width:7px;height:7px;border-radius:50%;background:#57876a}.runblock .pill{margin-left:10px;height:25px;font-size:11px}.runlog summary{cursor:pointer}.runlog ol{padding-left:20px;line-height:1.8}.sheet pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 inherit;font-family:inherit;line-height:1.8}.artifact a.pill{text-decoration:none}#liveTasks{margin-top:14px}#liveTasks input{accent-color:#456d55}
+.contest-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#active-reminders{position:fixed;bottom:16px;right:16px;z-index:40;max-width:90vw;box-shadow:0 8px 30px #223b3428}.deadline-list{max-height:390px;overflow:auto}.discovery-filters{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}.discovery-filters input,.discovery-filters select{max-width:100%;border:1px solid #aebeb3;border-radius:8px;padding:6px}.social-meta{font-size:12px;color:#53675a}.social-item{padding:10px 0;border-bottom:1px solid #68876c24}.social-item a{color:#274a37;overflow-wrap:anywhere}.contest-space h2{margin-bottom:10px}.contest-deadline,.contest-link{display:flex;width:100%;align-items:center;text-align:left;gap:10px;padding:11px 4px;border-bottom:1px solid #68876c24}
+.contest-deadline:hover,.contest-link:hover{background:#e7efe7}.contest-deadline span{min-width:0}.contest-deadline small{display:block;color:#52675a;margin-top:4px}
+.contest-link .icon:last-child,.contest-deadline .icon:last-child{margin-left:auto;width:15px}.in-competition .rail,.in-competition .mobile-trigger{display:none}
+#competition-module{display:flex;flex:1;min-height:0}#competition-module iframe{border:0;width:100%;height:100%;flex:1;min-width:0}
+@media(max-width:680px){.contest-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.in-competition .topbar .pill{padding:0 7px}.in-competition .topbar{gap:2px}}
+</style>
+<link rel="stylesheet" href="assets/solis-panel.css">
+</head>
+<body><div class="wallpaper" aria-hidden="true"></div><div class="frame" id="frame">
+<button class="shade" data-act="toggleRail" aria-label="关闭侧栏"></button>
+<aside id="rail" class="rail" aria-label="工作区侧栏"></aside>
+<main class="main"><header class="topbar" id="header"></header><div class="view" id="view"></div><section id="competition-module" aria-label="竞赛工作台" hidden></section></main></div>
+<dialog class="dialog" id="dialog"></dialog><div id="toast" class="toast" role="status" hidden></div>
+<input id="file" type="file" accept=".md,.txt,.csv,.json,.ics,.docx,.pdf" hidden>
+<script src="assets/solis-agent.js"></script>
+<script src="assets/solis-panel.js"></script>
+<script src="assets/solis-competition.js"></script>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const moreIcons = {
+ dots:'<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',
+ changed:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 10h6m-3-3v6m-3 4h6"/>',
+ linkIcon:'<path d="m10 13 4-4m-6 7-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 8a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2" transform="translate(2,-1) scale(.9)"/>',
+ links:'<circle cx="6" cy="17" r="3"/><circle cx="17" cy="6" r="3"/><path d="m8 15 7-7"/>',
+ gitmark:'<path d="M8 20v-3c-3 1-4-1-5-2m13 5v-4c0-1-.4-2-1-2 3-.4 5-1.8 5-5a5 5 0 0 0-1.4-3.5c.2-.8.2-2-.2-3-1.2 0-2.4.6-3.4 1.2a13 13 0 0 0-6 0C8 3 6.8 2.5 5.6 2.5c-.4 1-.4 2.2-.2 3A5 5 0 0 0 4 9c0 3.2 2 4.6 5 5-.7.5-1 1.1-1 2"/>',
+ contextList:'<circle cx="5" cy="7" r="2.1"/><circle cx="5" cy="17" r="2.1"/><path d="M12 7h8m-8 10h8"/>',
+ rightPanel:'<rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="M16 7.5v9"/>',
+  panel:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',
+  write:'<path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M13 14l-4 1 1-4L18 3l3 3z"/>',
+  pin:'<path d="m15 4 5 5-3 1-3 4v3l-7-7h3l4-3zM10 14l-6 6"/>',
+  bubble:'<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
+  layers:'<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  up:'<path d="M12 19V5m-6 6 6-6 6 6"/>',
+  brain:'<rect x="5" y="5" width="14" height="14" rx="4"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/>'
+};
+function icon(name,cls=""){return `<svg aria-hidden="true" class="icon ${cls}" viewBox="0 0 24 24">${moreIcons[name]||window.fieldIcons[name]||""}</svg>`}
+const sigil='<span class="sigil" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+const uid=()=>crypto.randomUUID();
+const docs={
+ study:{title:"概率论复习清单",sections:[["回顾公式","整理条件概率、全概率公式和贝叶斯公式，各写出一个适用场景。"],["做一组练习","选三道条件概率题。先画事件关系，再列式求解。"],["订正与回顾","用一句话记录每道错题的误判点，周末重做一次。"]]},
+ contest:{title:"建模竞赛分工草案",sections:[["问题拆解","一起读题，列出目标、数据字段与约束，确认第一版模型。"],["分工安排","建模同学定义变量，编程同学整理数据，写作同学同步记录假设。"],["下一次碰面","带上数据字典、基线结果和论文提纲，逐项核对。"]]},
+ career:{title:"实习简历修改清单",sections:[["求职方向","选一份目标岗位描述，圈出与自己经历匹配的三项要求。"],["项目经历","按任务、行动、结果重写一段经历，准备可以展示的作品。"],["投递前检查","核对联系方式、时间和排版，并导出一份 PDF。"]]}
+};
+const domains={
+ study:{name:"学习",icon:"book",photo:"assets/optical-track.webp",subtitle:"本周主修 · 数据结构、概率论与数理统计",metrics:[["本周学习","12.5","小时","clock"],["在学课程","3","门","book"],["已完成练习","18","道","circle-check"]],chart:"学习时长",unit:"小时",week:[1,2.5,1.5,3,2,1.5,1],month:[9,11.5,10,12.5],list:"学习安排",items:[["概率论习题课","条件概率与贝叶斯公式","周四"],["数据结构实验","二叉树的遍历","周五"],["线性代数复盘","特征值与特征向量","周日"]]},
+ contest:{name:"竞赛",icon:"trophy"},
+ career:{name:"就业",icon:"briefcase",photo:"assets/archive-cover.webp",subtitle:"目标方向 · 数据分析实习",metrics:[["关注岗位","12","个","bookmark"],["累计投递","6","份","send"],["面试安排","2","场","calendar-event"]],chart:"岗位投递",unit:"份",week:[0,1,0,1,0,1,0],month:[1,0,2,3],list:"求职安排",items:[["更新项目经历","补充课程项目的量化结果","周四"],["模拟面试","业务分析与 SQL","周五"],["投递材料复核","核对简历与作品链接","周日"]]}
+};
+const profiles={info:["个人资料","user"],model:["模型设置","adjustments-horizontal"],memory:["Agent 记忆","brain"]};
+const models=["标准模式","深度思考","快速回复"];
+const base={
+ name:"",major:"",year:"",target:"",model:models[0],remember:true,collapsed:false,width:252,
+ projects:[{id:"p1",name:"数学建模备赛"},{id:"p2",name:"秋招准备"}],
+ chats:[
+ {id:"c1",title:"概率论期中复习计划",type:"study",q:"帮我整理一份概率论期中复习清单。",a:"把复习分成公式、练习和订正三步，整理在右侧清单里了。",pin:true,project:""},
+ {id:"c2",title:"实习简历修改",type:"career",q:"帮我看看实习简历可以从哪里改起。",a:"可以先对齐目标岗位，再重写一段项目经历。我把修改顺序放进了右侧清单。",pin:true,project:"p2"},
+ {id:"c3",title:"建模竞赛的队伍分工",type:"contest",q:"三个人参加建模比赛，怎么分工？",a:"三个人可以分别负责建模、编程和写作，每天合并一次结果。右侧是第一版分工草案。",pin:false,project:"p1"},
+ {id:"c4",title:"本周学习时间安排",type:"study",q:"我周末想集中复习概率论。",a:"建议周六整理公式、做题，周日复盘错题。可以打开清单查看具体步骤。",pin:false,project:""}
+ ].map(c=>({...c,msg:[{role:"user",text:c.q},{role:"agent",text:c.a,doc:docs[c.type]}]})),
+ memories:[{text:"职业目标是数据分析实习",when:"示例记录"},{text:"更习惯在周末集中复习",when:"示例记录"}]
+};
+const key="solis.studio.v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+const s={...base,...saved};
+if(!saved.profileVersion){
+ const examples={name:"林予安",major:"数据科学与大数据技术",year:"大三",target:"数据分析实习"};
+ s.legacyProfileSuggestions={};
+ for(const [field,value] of Object.entries(examples))if(s[field]===value){
+   if(saved[field]===value)s.legacyProfileSuggestions[field]=value;
+   s[field]="";
+ }
+ s.profileVersion=2;
+}
+const ui={page:"home",domain:"study",profile:"info",chat:"",project:"",art:false,range:"week"};
+const expandedProjects=new Set();
+const params=new URLSearchParams(location.search);
+if(domains[params.get("view")]){ui.page="space";ui.domain=params.get("view")}
+if(params.get("view")==="me") ui.page="me";
+if(params.get("view")==="model"){ui.page="me";ui.profile="model"}
+if(params.get("view")==="artifact"){ui.chat="c1";ui.art=true}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{toast("当前浏览器无法保存，修改在本次打开期间有效")}}
+function current(){return s.chats.find(c=>c.id===ui.chat)}
+function logMemory(text){if(!s.remember)return;s.memories=[{text,when:"本机记录"},...s.memories.filter(m=>m.text!==text)].slice(0,40)}
+let toastTimer;
+function toast(text){const el=$("#toast");el.textContent=text;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2200)}
+function ctl(act,title,glyph,extra=""){return `<button type="button" class="ico" data-act="${act}" ${extra} title="${esc(title)}" aria-label="${esc(title)}">${icon(glyph)}</button>`}
+function row(act,text,glyph,id="",active=false,tone=""){return `<button type="button" class="row ${active?"selected":""}" data-act="${act}" data-id="${esc(id)}" title="${esc(text)}" ${active?'aria-current="true"':""}>${icon(glyph,tone)}<span class="name">${esc(text)}</span></button>`}
+function group(title,mark=""){return `<div class="group">${mark?icon(mark):""}${title}</div>`}
+function listChats(chats){return chats.map(c=>`<div class="chatline ${ui.chat===c.id?"selected":""}">${row("chat",c.title,"bubble",c.id,ui.chat===c.id)}<button class="ico pinBtn" data-act="pin" data-id="${c.id}" title="${c.pin?"取消置顶":"置顶"}" aria-label="${c.pin?"取消置顶":"置顶"} ${esc(c.title)}">${icon("pin")}</button></div>`).join("")}
+function projectFolder(project,index,chats){
+ const {id,name}=project;
+ const expanded=expandedProjects.has(id), label=esc(name);
+ const button=`<button type="button" class="row folder-row ${!ui.chat&&ui.project===id?"selected":""}" data-act="project" data-id="${esc(id)}" aria-expanded="${expanded}" aria-controls="folder-${esc(id)}" title="${label}">${icon("folder","tone"+index%3)}<span class="name">${label}</span>${icon("chevron-right","disclosure")}</button>`;
+ const children=expanded?`<button type="button" class="row" data-act="newProjectChat" data-id="${esc(id)}" aria-label="在${label}中新建聊天">${icon("plus")}<span class="name">项目内新聊天</span></button>${row("projectMaterials","项目资料","book",id)}${listChats(chats.filter(c=>c.project===id))}`:"";
+ return `${button}<div class="folder-chats" id="folder-${esc(id)}" role="group" aria-label="${label}的聊天" ${expanded?"":"hidden"}>${children}</div>`;
+}
+function drawRail(){
+ const railScroll=$(".sidebody")?.scrollTop || 0;
+ const home=ui.page==="home";
+ let items="";
+ if(home){
+   const chats=[...s.chats].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+   const pinned=s.chats.filter(c=>c.pin), recent=chats.filter(c=>!c.pin);
+   items=`<button class="row newchat" data-act="newChat">${icon("write")}<span class="name">新聊天</span></button>${row("addProject","新建项目","folders")}`;
+   if(pinned.length)items+=group("置顶","pin")+listChats(pinned);
+   items+=group("项目")+s.projects.map((p,i)=>projectFolder(p,i,chats)).join("");
+   if(recent.length)items+=group("最近聊天")+listChats(recent);
+ }else if(ui.page==="space"){
+ items=group("我的空间")+Object.entries(domains).map(([k,d])=>row("domain",d.name,d.icon,k,k===ui.domain)).join("");
+ }else{items=group("个人设置")+Object.entries(profiles).map(([k,v])=>row("profile",v[0],v[1],k,k===ui.profile)).join("")}
+ const minis=home?ctl("newChat","新聊天","write")+ctl("addProject","新建项目","folders"):ui.page==="space"?Object.entries(domains).map(([id,d])=>ctl("domain",d.name,d.icon,`data-id="${id}"`)).join(""):Object.entries(profiles).map(([id,v])=>ctl("profile",v[0],v[1],`data-id="${id}"`)).join("");
+ $("#rail").innerHTML=`<div class="brand">${sigil}<strong>序光</strong><small>SOLIS</small>${ctl("toggleRail","展开或收起侧栏","panel")}</div><div class="sidebody"><div class="fullside">${items}</div><div class="mini">${minis}</div></div><button class="railfoot" data-act="myInfo"><span class="avatar">${esc(s.name.slice(0,1)||"我")}</span><span class="ident"><b>${esc(s.name||"我的资料")}</b><small>个人工作台</small></span>${icon("chevrons-up")}</button><div class="grip" title="拖动调整侧栏宽度"></div>`;
+ $(".sidebody").scrollTop=railScroll;
+ $("#frame").classList.toggle("collapsed",s.collapsed);
+ $("#frame").style.setProperty("--rail",Math.min(window.innerWidth*.37,s.width)+"px");bindResize()
+}
+function drawHeader(){
+ const buttons=[["home","首页","bubble"],["space","空间","layout-grid"],["me","我的","user"]].map(([p,title,g])=>`<button data-act="nav" data-id="${p}" class="${p===ui.page?"active":""}" ${p===ui.page?'aria-current="page"':""}>${icon(g)}${title}</button>`).join("");
+ const controls=`<button class="ico panel-tool" data-pane="export" aria-label="导出会话" title="导出会话">${icon("upload")}</button><button class="ico panel-tool" data-act="summary" aria-label="会话变更与来源" title="会话变更与来源" aria-pressed="${ui.art&&panel.page==="overview"}">${icon("contextList")}</button><button class="ico panel-tool" data-act="art" aria-label="展开或收起产物区" aria-expanded="${ui.art}" title="展开或收起产物区">${icon("rightPanel")}</button>`;
+ const right=ui.page==="home"?controls:ui.page!=="space"?"":ui.domain!=="contest"?'<span class="sample">示例数据</span>':
+   ui.contestOpen?'<button class="pill" data-act="returnToContest">返回竞赛空间</button>':"";
+ $("#header").innerHTML=`<button class="ico mobile-trigger" aria-label="展开侧栏" data-act="toggleRail">${icon("panel")}</button><nav class="nav" aria-label="主导航">${buttons}</nav><div class="topright">${right}</div>`
+}
+function chatEntry(chat, message, index) {
+ const demo = demoReplyKind(chat, index);
+ const user = message.role === "user";
+ const speaker = demo === "seed" ? "示例对话" : demo ? "旧版演示" : "序光";
+ const header = user ? "" : `<div class="speaker">${sigil}${speaker}</div>`;
+ const body = demo === "unsent" ? "这条提问只保存在浏览器里，尚未提交给 Agent。" :
+   user ? esc(message.text) : renderAnswer(message.text);
+ const retry = demo === "unsent" && chat.msg[index - 1]?.role === "user" ?
+   `<button type="button" class="pill" data-act="restoreDemoQuestion" data-id="${index}">将原问题放回输入框</button>` : "";
+ const file = message.doc ? `<button class="doclink" data-act="openDoc" data-id="${index}">${icon("file-text")}${esc(message.doc.title)}${icon("chevron-right")}</button>` : "";
+ return `<div class="entry ${user ? "user" : "agent"}">${header}<div class="bubble ${user ? "" : "answer"}">${body}</div>${retry}${taskStatus(message,chat.msg[index-1]?.text)}${file}</div>`;
+}
+function chatPage(){
+ const chat=current(),msg=chat?.msg||[],project=s.projects.find(p=>p.id===ui.project),draft=composerDraft();
+ const placeholder=chat?`继续「${chat.title}」的对话…`:project?`在「${project.name}」中开始新聊天…`:"给序光发消息…";
+ const attachment=draft.reading?"正在读取 "+draft.reading:draft.attachment?.name;
+ return `<section class="chat" aria-label="聊天"><div class="messages ${msg.length?"has":""}">${msg.length?`<div class="stream">${msg.map((m,i)=>chatEntry(chat,m,i)).join("")}</div>`:""}</div><div class="composerwrap"><form id="composer" class="composer">${attachment?`<div class="attachment">${icon("paperclip")}${esc(attachment)}<button type="button" data-act="detach" aria-label="移除附件">×</button></div>`:""}<textarea id="prompt" maxlength="16000" aria-label="消息" placeholder="${esc(placeholder)}">${esc(draft.text)}</textarea><div class="tools">${ctl("attach","添加附件","plus")}<button class="modelbtn" type="button" data-act="chooseModel">${icon("brain")}${esc(s.model)}${icon("chevron-down")}</button><button class="send" type="submit" aria-label="发送消息" ${canSend(draft)?"":"disabled"}>${icon("up")}</button></div></form><div class="hint"><span>${icon("circle-dot")}${connectionLabel()}</span><span>Enter 发送 · Shift + Enter 换行</span></div></div></section>${ui.art?dockMarkup():""}`
+}
+function mobileTabs(section){const dom=section==="domain";return `<div class="mobiletabs">${Object.entries(dom?domains:profiles).map(([k,v])=>`<button class="pill ${k===(dom?ui.domain:ui.profile)?"on":""}" data-act="${section}" data-id="${k}">${dom?v.name:v[0]}</button>`).join("")}</div>`}
+function chart(d){const week=ui.range==="week",v=d[ui.range],labels=week?["一","二","三","四","五","六","日"]:["第 1 周","第 2 周","第 3 周","第 4 周"];return `<div class="sectionhead"><h2>${d.chart}</h2><div class="ranges">${["week","month"].map((r,i)=>`<button class="${r===ui.range?"active":""}" data-act="range" data-id="${r}">${i?"月":"周"}</button>`).join("")}</div></div><div class="plot" aria-label="${d.chart}">${v.map((n,i)=>`<div class="barcol" tabindex="0" aria-label="${labels[i]}，${n}${d.unit}"><em>${n}${d.unit}</em><div class="bar" style="--h:${n/Math.max(...v)*77}%"></div><small>${labels[i]}</small></div>`).join("")}</div>`}
+function spacePage(){const d=domains[ui.domain];return `<section class="scrollview"><div class="interior">${mobileTabs("domain")}<div class="hero" style="--photo:url('${d.photo}')"><div><h1>${d.name}空间</h1><p>${d.subtitle}</p><button class="enter" data-act="enterDomain">进入${d.name}模块 ${icon("arrow-up-right")}</button></div></div><div class="stats">${d.metrics.map(([k,n,u,g])=>`<div class="tile"><div class="metrichead">${k}${icon(g)}</div><div class="number">${n}<small>${u}</small></div></div>`).join("")}</div><div class="duo"><div class="card" id="chart">${chart(d)}</div><div class="card"><div class="sectionhead"><h2>${d.list}</h2><small>本周</small></div>${d.items.map(([a,b,c])=>`<div class="activity"><span class="ico">${icon(d.icon)}</span><div><b>${a}</b><small>${b}</small></div><time>${c}</time></div>`).join("")}</div></div><div class="card" id="liveTasks" aria-live="polite"><h2>我的执行待办</h2></div></div></section>`}
+function options(values,active){return values.map(v=>`<option ${v===active?"selected":""}>${esc(v)}</option>`).join("")}
+function profilePage(){
+ const info=ui.profile==="info",model=ui.profile==="model";
+ let body=info?`<form id="infoForm" class="card formcard"><h2>个人资料</h2><div class="fieldgrid"><label class="field">昵称<input name="name" placeholder="未填写" maxlength="24" value="${esc(s.name)}"></label><label class="field">年级<select name="year"><option value="">未填写</option>${options(["大一","大二","大三","大四","研究生","其他"],s.year)}</select></label><label class="field span2">专业<input name="major" maxlength="60" value="${esc(s.major)}"></label><label class="field span2">当前目标<textarea name="target" maxlength="200">${esc(s.target)}</textarea></label></div><button class="primary">保存资料</button>${Object.keys(s.legacyProfileSuggestions||{}).length?`<details><summary>确认旧版资料</summary>${Object.entries(s.legacyProfileSuggestions).map(([field,value])=>`<button type="button" class="pill" data-act="adoptLegacy" data-id="${esc(field)}">使用「${esc(value)}」</button>`).join("")}</details>`:""}</form>`:model?modelForm():`<div class="card formcard"><div class="sectionhead"><h2>记住我的选择</h2><button class="toggle ${s.remember?"on":""}" role="switch" aria-checked="${s.remember}" aria-label="记住我的选择" data-act="toggleMemory"></button></div><p class="psub">项目创建、会话置顶和模块访问会保存在此浏览器。开启时，相关记忆会作为执行上下文提供给所选模型。明确要求记住的偏好保存在本机服务，关闭后停止写入和跨聊天读取。</p><div id="savedMemories"></div>${s.memories.length?s.memories.map((m,i)=>`<div class="memoryrow">${icon("clock")}${esc(m.text)}<small>${esc(m.when)}</small>${ctl("forget","移除这条记忆","trash",`data-id="${i}"`)}</div>`).join(""):'<p class="psub">暂无记忆记录。</p>'}</div>`;
+ return `<section class="scrollview"><div class="interior">${mobileTabs("profile")}<div class="profilehead"><span class="avatar">${esc(s.name.slice(0,1))}</span><div><h1>${esc(s.name||"我的资料")}</h1><p>${esc([s.major,s.year].filter(Boolean).join(" · "))}</p></div></div>${body}</div></section>`
+}
+function render(){
+ const contest=ui.page==="space" && ui.domain==="contest", embedded=contest && !!ui.contestOpen;
+ $("#frame").classList.toggle("in-competition",embedded);
+ $("#competition-module").hidden=!embedded;
+ $("#view").hidden=embedded;
+ drawRail();drawHeader();
+ $("#view").innerHTML=embedded?"":contest?contestDashboard():ui.page==="home"?chatPage():ui.page==="space"?spacePage():profilePage();
+ loadDock();
+ if(contest&&!embedded){loadCompetition();loadSocialEvents()}
+ if(ui.page==="space"&&!embedded)loadTasks();
+ if(ui.page==="me" && ui.profile==="memory")loadSavedMemories();
+}
+function endScroll(){const el=$(".messages");if(el)el.scrollTop=el.scrollHeight}
+function closeMobile(){$("#frame").classList.remove("mobile-open")}
+function home(chat="",project=""){
+ const conversation=s.chats.find(c=>c.id===chat);
+ project=conversation?.project??project;
+ closeMobile();
+ if(ui.page==="home" && ui.chat===chat && ui.project===project)return;
+ if(ui.art)rememberDock();
+ Object.assign(ui,{page:"home",chat,project});
+ restoreDock();
+ render();endScroll();
+}
+function modal(title,body){const d=$("#dialog");d.innerHTML=`<div class="sectionhead"><h2 id="dt">${title}</h2>${ctl("close","关闭","x")}</div>${body}`;d.setAttribute("aria-labelledby","dt");d.showModal();d.querySelector("input,select")?.focus()}
+function saveModel(model){s.model=model;save();render();toast("已保存默认模式")}
+const actions={
+ stopRun, restoreDemoQuestion, forgetSaved,
+ openEvidence:id=>{if(panel.chat!==ui.chat)panelReset(ui.chat);Object.assign(panel,{page:"source",id:Number(id),tab:"content"});setDockOpen(true);renderDock()},
+ adoptLegacy:field=>{const form=$("#infoForm"),value=s.legacyProfileSuggestions?.[field];if(form&&value&&form.elements[field])form.elements[field].value=value},
+ projectMaterials:showProjectMaterials,
+ shareMaterial:async()=>{const project=ui.project;if(!project)return;try{await agentApi("/api/projects/"+encodeURIComponent(project)+"/materials",{kind:panel.page,id:panel.id});toast("已保存到项目资料")}catch(err){toast(err.message)}},
+ dismissReminder:async id=>{try{await agentApi("/api/reminders/"+Number(id)+"/dismiss",{});checkReminders()}catch(err){toast(err.message)}},
+ competitionOpen:id=>openCompetition(id||""),competitionEvent:id=>openCompetition("overview",id),retryCompetition:loadCompetition,returnToContest,
+ modelSettings:()=>{$("#dialog").close();ui.page="me";ui.profile="model";render()},
+ nav:id=>{if(id==="space" && ui.page==="space" && ui.contestOpen){returnToContest();return}ui.page=id;closeMobile();render()},
+ toggleRail:()=>{if(matchMedia("(max-width:680px)").matches){$("#frame").classList.toggle("mobile-open")}else{s.collapsed=!s.collapsed;save();drawRail()}},
+ myInfo:()=>{ui.page="me";ui.profile="info";closeMobile();render()},
+ newChat:()=>{home();$("#prompt").focus()},
+ newProjectChat:id=>{home("",id);$("#prompt").focus()},
+ addProject:()=>modal("新建项目",`<form id="projectForm"><label class="field">项目名称<input required name="projectName" placeholder="例如，数学建模备赛" maxlength="32" autocomplete="off"></label><div class="actions"><button type="button" class="pill" data-act="close">取消</button><button class="primary">创建项目</button></div></form>`),
+ project:id=>{
+   if(expandedProjects.has(id))expandedProjects.delete(id);else expandedProjects.add(id);
+   drawRail();
+   document.querySelector('[data-act="project"][data-id="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});
+ },
+ chat:id=>home(id),
+ pin:id=>{const c=s.chats.find(x=>x.id===id);if(c){c.pin=!c.pin;logMemory((c.pin?"置顶了":"取消置顶了")+"「"+c.title+"」");save();drawRail();toast(c.pin?"会话已置顶":"已取消置顶")}},
+ domain:id=>{ui.domain=id;ui.contestOpen=false;ui.range="week";closeMobile();render()},
+ profile:id=>{ui.profile=id;closeMobile();render()},
+ range:id=>{ui.range=id;$("#chart").innerHTML=chart(domains[ui.domain])},
+ enterDomain:()=>{const n=domains[ui.domain].name;logMemory("查看了"+n+"模块入口");save();modal(n+"模块入口",`<p>${n}模块正在设计中。当前大屏使用示例数据，正式接入后将从这里进入。</p><div class="actions"><button class="primary" data-act="close">返回大屏</button></div>`)},
+ summary:()=>{const open=!(ui.art && panel.page==="overview");setDockOpen(open);if(open)panelReset(ui.chat);renderDock()},
+ art:()=>{setDockOpen(!ui.art);if(ui.art)panel.data=null;renderDock()},
+ openDoc:id=>openMessageFile(Number(id)),
+ attach:()=>$("#file").click(),detach:()=>{clearUpload();render()},
+ chooseModel:()=>modal("聊天模式",`<form id="pickForm"><label class="field">默认模式<select name="model">${options(models,s.model)}</select></label><button type="button" class="pill" data-act="modelSettings">配置模型接口</button><div class="actions"><button class="primary">确定</button></div></form>`),
+ close:()=>$("#dialog").close(),
+ toggleMemory:()=>{s.remember=!s.remember;save();render()},
+ forget:id=>{s.memories.splice(Number(id),1);save();render();toast("已移除这条记忆")},
+ download:id=>{const d=current()?.msg[Number(id)]?.doc;if(!d)return;const text="# "+d.title+"\n\n"+d.sections.map(([a,b])=>"## "+a+"\n\n"+b).join("\n\n");const url=URL.createObjectURL(new Blob([text],{type:"text/markdown;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=d.title+".md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)actions[b.dataset.act]?.(b.dataset.id)});
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
+ if(f.id==="composer"){send();return}
+ if(f.id==="projectForm"){const name=String(fd.get("projectName")).trim();if(!name){f.projectName.focus();return}const p={id:uid(),name};s.projects.push(p);logMemory("创建了项目「"+name+"」");save();$("#dialog").close();expandedProjects.add(p.id);drawRail();document.querySelector('[data-act="project"][data-id="'+CSS.escape(p.id)+'"]')?.focus();toast("项目已创建");return}
+ if(f.id==="infoForm"){const name=String(fd.get("name")).trim();Object.assign(s,{profileConfirmed:true,name,major:String(fd.get("major")).trim(),year:fd.get("year"),target:String(fd.get("target")).trim()});for(const field of Object.keys(s.legacyProfileSuggestions||{}))if(s[field])delete s.legacyProfileSuggestions[field];save();render();toast("个人资料已保存");return}
+ if(f.id==="modelForm"){saveModelForm(f,fd);return}
+ if(f.id==="pickForm"){$("#dialog").close();saveModel(fd.get("model"))}
+});
+document.addEventListener("input",e=>{if(e.target.id==="prompt"){const draft=composerDraft();draft.text=e.target.value;storeDraft();$(".send").disabled=!canSend(draft)}});
+document.addEventListener("change",e=>{if(e.target.id==="file"&&e.target.files[0]){const file=e.target.files[0];e.target.value="";readUpload(file)}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&e.target.id==="prompt"){e.preventDefault();send()}if(e.key==="Escape")closeMobile()});
+function bindResize(){const g=$(".grip");g.onpointerdown=e=>{if(e.button!==0||s.collapsed)return;const x=e.clientX,w=$("#rail").getBoundingClientRect().width;g.setPointerCapture(e.pointerId);$("#frame").classList.add("dragging");g.onpointermove=ev=>{s.width=Math.round(Math.max(200,Math.min(360,w+ev.clientX-x,innerWidth*.37)));$("#frame").style.setProperty("--rail",s.width+"px")};g.onlostpointercapture=()=>{g.onpointermove=null;$("#frame").classList.remove("dragging");save()}}}
+render();
+bootstrapAgent();
+if(params.has("state"))document.documentElement.dataset.state=params.get("state");
+if(params.has("reduced"))document.documentElement.dataset.solid="";
+if(params.has("t"))requestAnimationFrame(()=>document.getAnimations().forEach(a=>{a.currentTime=(Number(params.get("t"))||0)*1000;a.pause()}));
+window.__ready=true;
+</script>
+</body></html>

@@ -1,0 +1,113 @@
+{
+  "description": "隔离空库，测试数据及最终文案预置。表格由真实工具写出。",
+  "start_request": {
+    "id": "run-fixture",
+    "chat": "chat-fixture",
+    "prompt": "仅用附件，汇总课程用时，生成学习统计.xlsx。",
+    "mode": "标准模式",
+    "context": {
+      "projectId": "course",
+      "project": "课程复盘",
+      "memoryEnabled": false,
+      "profile": {
+        "name": "示例同学"
+      }
+    },
+    "attachment": {
+      "name": "minutes.csv",
+      "text": "课程,分钟\n概率论,35\n线代,40\n概率论,25\n"
+    }
+  },
+  "public_info": {
+    "config": {
+      "endpoint": "",
+      "hasKey": false,
+      "local": false,
+      "model": "",
+      "provider": "codex"
+    },
+    "engine": "Codex CLI",
+    "inspector": true,
+    "installed": true,
+    "live_search": true
+  },
+  "run_result": {
+    "events": [
+      "列出本次会话的资料",
+      "计算 CSV · minutes.csv · 分钟",
+      "生成文件 · 学习统计.xlsx"
+    ],
+    "files": [
+      {
+        "id": 1,
+        "name": "学习统计.xlsx"
+      }
+    ],
+    "id": "run-fixture",
+    "reply": "概率论 60 分钟，线代 40 分钟。已生成学习统计.xlsx。",
+    "status": "completed",
+    "steps": []
+  },
+  "tool_result": {
+    "groups": {
+      "概率论": {
+        "count": 2,
+        "sum": "60",
+        "min": "25",
+        "max": "35",
+        "mean": "30"
+      },
+      "线代": {
+        "count": 1,
+        "sum": "40",
+        "min": "40",
+        "max": "40",
+        "mean": "40"
+      }
+    },
+    "skipped_non_numeric": 0
+  },
+  "panel": {
+    "sources": [
+      {
+        "consulted": 1,
+        "id": 1,
+        "kind": "upload",
+        "name": "minutes.csv",
+        "url": null
+      }
+    ],
+    "tasks": [],
+    "versions": [
+      {
+        "baseline": 0,
+        "created": 1795694617,
+        "file": 1,
+        "id": 1,
+        "name": "学习统计.xlsx",
+        "previous": null,
+        "run": "run-fixture"
+      }
+    ]
+  },
+  "source_detail": {
+    "content": "课程,分钟\n概率论,35\n线代,40\n概率论,25\n",
+    "kind": "upload",
+    "name": "minutes.csv",
+    "reads": [
+      {
+        "id": "run-fixture",
+        "prompt": "仅用附件，汇总课程用时，生成学习统计.xlsx。"
+      }
+    ],
+    "url": null
+  },
+  "version_detail": {
+    "baseline": false,
+    "content": "课程,总分钟\n概率论,60\n线代,40\n",
+    "diff": "--- 上一版\n+++ 学习统计.xlsx\n@@ -0,0 +1,3 @@\n+课程,总分钟\n+概率论,60\n+线代,40",
+    "id": 1,
+    "name": "学习统计.xlsx",
+    "previous": null
+  }
+}

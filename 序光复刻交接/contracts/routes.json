@@ -1,0 +1,309 @@
+{
+  "solis": [
+    {
+      "path": "/",
+      "methods": [
+        "GET"
+      ],
+      "handler": "index"
+    },
+    {
+      "path": "/api/agent",
+      "methods": [
+        "GET"
+      ],
+      "handler": "info"
+    },
+    {
+      "path": "/api/attachment",
+      "methods": [
+        "POST"
+      ],
+      "handler": "attachment_text"
+    },
+    {
+      "path": "/api/chats/<chat>/panel",
+      "methods": [
+        "GET"
+      ],
+      "handler": "chat_panel"
+    },
+    {
+      "path": "/api/chats/<chat>/sources",
+      "methods": [
+        "POST"
+      ],
+      "handler": "add_panel_source"
+    },
+    {
+      "path": "/api/competition",
+      "methods": [
+        "GET"
+      ],
+      "handler": "competition_space"
+    },
+    {
+      "path": "/api/competition/discoveries",
+      "methods": [
+        "GET"
+      ],
+      "handler": "competition_discoveries"
+    },
+    {
+      "path": "/api/files/<int:file_id>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "file"
+    },
+    {
+      "path": "/api/memories",
+      "methods": [
+        "GET"
+      ],
+      "handler": "memories"
+    },
+    {
+      "path": "/api/memories/<int:mid>/forget",
+      "methods": [
+        "POST"
+      ],
+      "handler": "forget_memory"
+    },
+    {
+      "path": "/api/model",
+      "methods": [
+        "POST"
+      ],
+      "handler": "configure_model"
+    },
+    {
+      "path": "/api/projects/<project>/materials",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "handler": "project_materials"
+    },
+    {
+      "path": "/api/reminders",
+      "methods": [
+        "GET"
+      ],
+      "handler": "reminders"
+    },
+    {
+      "path": "/api/reminders/<int:tid>/dismiss",
+      "methods": [
+        "POST"
+      ],
+      "handler": "dismiss_reminder"
+    },
+    {
+      "path": "/api/runs",
+      "methods": [
+        "POST"
+      ],
+      "handler": "start"
+    },
+    {
+      "path": "/api/runs/<rid>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "inspect"
+    },
+    {
+      "path": "/api/runs/<rid>/stop",
+      "methods": [
+        "POST"
+      ],
+      "handler": "stop"
+    },
+    {
+      "path": "/api/sources/<int:sid>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "source_detail"
+    },
+    {
+      "path": "/api/tasks/<domain>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "tasks"
+    },
+    {
+      "path": "/api/tasks/<int:tid>",
+      "methods": [
+        "POST"
+      ],
+      "handler": "change_task"
+    },
+    {
+      "path": "/api/tasks/<int:tid>/calendar",
+      "methods": [
+        "GET"
+      ],
+      "handler": "task_calendar"
+    },
+    {
+      "path": "/api/versions/<int:vid>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "version_detail"
+    },
+    {
+      "path": "/assets/<path:name>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "assets"
+    },
+    {
+      "path": "/solis.html",
+      "methods": [
+        "GET"
+      ],
+      "handler": "index"
+    }
+  ],
+  "fieldwork": [
+    {
+      "path": "/",
+      "methods": [
+        "GET"
+      ],
+      "handler": "index"
+    },
+    {
+      "path": "/<name>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "resource"
+    },
+    {
+      "path": "/api/agent/<event>",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "handler": "agent_endpoint"
+    },
+    {
+      "path": "/api/agent/<event>/<int:rid>",
+      "methods": [
+        "POST"
+      ],
+      "handler": "agent_decision"
+    },
+    {
+      "path": "/api/agent/<event>/threads",
+      "methods": [
+        "POST"
+      ],
+      "handler": "agent_threads"
+    },
+    {
+      "path": "/api/auth/<mode>",
+      "methods": [
+        "POST"
+      ],
+      "handler": "auth"
+    },
+    {
+      "path": "/api/command",
+      "methods": [
+        "POST"
+      ],
+      "handler": "command"
+    },
+    {
+      "path": "/api/draft/<event>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "draft"
+    },
+    {
+      "path": "/api/files/<fid>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "download"
+    },
+    {
+      "path": "/api/files/<fid>/reveal",
+      "methods": [
+        "POST"
+      ],
+      "handler": "reveal_file"
+    },
+    {
+      "path": "/api/files/<fid>/view",
+      "methods": [
+        "GET"
+      ],
+      "handler": "file_preview"
+    },
+    {
+      "path": "/api/final/<event>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "final_archive"
+    },
+    {
+      "path": "/api/news/<event>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "event_news"
+    },
+    {
+      "path": "/api/projects/<event>/changes/<fid>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "artifact_change"
+    },
+    {
+      "path": "/api/public-news",
+      "methods": [
+        "GET"
+      ],
+      "handler": "recent_public_stories"
+    },
+    {
+      "path": "/api/solis/competition",
+      "methods": [
+        "GET"
+      ],
+      "handler": "solis_competition"
+    },
+    {
+      "path": "/api/state",
+      "methods": [
+        "GET"
+      ],
+      "handler": "state"
+    },
+    {
+      "path": "/api/wait",
+      "methods": [
+        "GET"
+      ],
+      "handler": "wait"
+    },
+    {
+      "path": "/assets/<path:name>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "asset"
+    }
+  ]
+}

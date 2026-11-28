@@ -1,0 +1,50 @@
+[
+  {
+    "platform": "wechat",
+    "name": "机器之心",
+    "kind": "rss",
+    "url": "https://wechat2rss.xlab.app/feed/51e92aad2728acdd1fda7314be32b16639353001.xml"
+  },
+  {
+    "platform": "wechat",
+    "name": "Datawhale",
+    "kind": "rss",
+    "url": "https://wechat2rss.xlab.app/feed/4d620d988cb21cfeefd2263207221f0dc70df9ff.xml"
+  },
+  {
+    "platform": "wechat",
+    "name": "山东大学（威海）商学院公告所引公众号",
+    "kind": "campus-wechat",
+    "url": "https://shxy.wh.sdu.edu.cn/index/tzgg.htm"
+  },
+  {
+    "platform": "organizer",
+    "name": "西安交通大学实践教学中心",
+    "kind": "campus",
+    "url": "https://pec.xjtu.edu.cn/cxcy/js/jstz.htm"
+  },
+  {
+    "platform": "organizer",
+    "name": "上海师范大学教务处",
+    "kind": "campus",
+    "url": "https://jwc.shnu.edu.cn/17030/"
+  },
+  {
+    "platform": "organizer",
+    "name": "Major League Hacking · DEV",
+    "kind": "rss",
+    "url": "https://dev.to/feed/mlh"
+  },
+  {
+    "platform": "x",
+    "name": "MLHacks、Devpost · X 公开索引",
+    "kind": "index",
+    "url": "https://www.bing.com/news/search?q=%28site%3Ax.com%2FMLHacks+OR+site%3Ax.com%2Fdevpost%29+hackathon&format=rss"
+  },
+  {
+    "platform": "douyin",
+    "name": "大广赛、蓝桥杯 · 抖音公开索引",
+    "kind": "index",
+    "url": "https://www.bing.com/news/search?q=site%3Adouyin.com%2Fvideo%2F+%28%E5%A4%A7%E5%B9%BF%E8%B5%9B+OR+%E8%93%9D%E6%A1%A5%E6%9D%AF+OR+%E5%A4%A7%E5%AD%A6%E7%94%9F%29+%E6%8A%A5%E5%90%8D&format=rss"
+  }
+]

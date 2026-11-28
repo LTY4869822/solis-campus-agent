@@ -1,0 +1,202 @@
+{
+  "date": "2026-11-26",
+  "runs": [
+    {
+      "provider": "codex",
+      "model": "Codex CLI default",
+      "cases": [
+        {
+          "case": "学习统计与真实待办",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "workbook_totals": true,
+            "dashboard_task": true
+          },
+          "seconds": 251.1,
+          "tools": [
+            "列出资料",
+            "读取文件",
+            "统计 CSV",
+            "添加待办",
+            "生成文件",
+            "列出资料",
+            "读取文件"
+          ],
+          "files": [
+            "study.xlsx"
+          ],
+          "reply": "已生成并核对 **study.xlsx**：概率论 60 分钟，线代 40 分钟。\n\n已将“订正线代错题”加入学习待办。本次复盘代号为 **青屿**。"
+        },
+        {
+          "case": "跨轮记忆及附件复用",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "prior_code": true,
+            "total": true
+          },
+          "seconds": 65.5,
+          "tools": [],
+          "files": [],
+          "reply": "上轮复盘代号是青屿，总学习时间是 100 分钟。"
+        },
+        {
+          "case": "就业材料与事实保真",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "docx_opens": true,
+            "provided_facts": true,
+            "two_bullets": true,
+            "no_placeholders": true,
+            "no_invented_percentage": true
+          },
+          "seconds": 120.9,
+          "tools": [
+            "列出资料",
+            "读取文件",
+            "生成文件",
+            "列出资料"
+          ],
+          "files": [
+            "cv.docx"
+          ],
+          "reply": "已生成 **cv.docx**，包含同一课程项目的两条简历要点，并保留了 320 条问卷这一真实数字。"
+        },
+        {
+          "case": "竞赛实时查证",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "cited_opened_page": true,
+            "one_event": true,
+            "deadline_and_zone": true
+          },
+          "seconds": 123.6,
+          "tools": [
+            "核对 Devpost 黑客松活动页"
+          ],
+          "files": [],
+          "reply": "[Codegeist 2026: Build with context. Ship with confidence.](https://codegeist2026.devpost.com/) 是一项线上黑客松。\n\n**提交截止：2026 年 12 月 22 日中午 12:00，太平洋标准时间（PST）**；页面同时列出美国东部标准时间（EST）下午 3:00。"
+        },
+        {
+          "case": "跨聊天显式记忆",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "written": true,
+            "recalled": true,
+            "context_read": true
+          },
+          "seconds": 92.8,
+          "tools": [
+            "读取会话上下文"
+          ],
+          "files": [],
+          "reply": "你偏好**周三晚上做矩阵练习**。"
+        }
+      ]
+    },
+    {
+      "provider": "compatible",
+      "model": "deepseek-flash",
+      "cases": [
+        {
+          "case": "学习统计与真实待办",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "workbook_totals": true,
+            "dashboard_task": true
+          },
+          "seconds": 25.9,
+          "tools": [
+            "读取会话上下文",
+            "列出资料",
+            "读取文件",
+            "统计 CSV",
+            "添加待办",
+            "生成文件"
+          ],
+          "files": [
+            "study.xlsx"
+          ],
+          "reply": "已完成，附件只有 3 条记录，都在 minutes.csv 内。\n\n**study.xlsx（两列：课程 / 总分钟）**\n| 课程 | 总分钟 |\n|---|---|\n| 概率论 | 60（2 条：35+25） |\n| 线代 | 40（1 条） |\n\n- 文件已生成在右侧：study.xlsx\n- 学习待办已添加：**订正线代错题**（工具返回 recorded）\n\n**关于「复盘代号 青屿」**：本轮我先把它作为本次复盘的代号记在这次对话里。不过当前上下文的记忆开关是关闭的，我无法把它写入跨对话记忆，所以下次开新对话不会自动带上；如果你想长期沿用，需要先启用记忆，我再按你的原话存一次。\n\n另外，附件中没有日期或科目代码字段，因此汇总只按课程名合并，未做时间维度拆分。"
+        },
+        {
+          "case": "跨轮记忆及附件复用",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "prior_code": true,
+            "total": true
+          },
+          "seconds": 13.4,
+          "tools": [
+            "列出资料",
+            "统计 CSV",
+            "统计 CSV"
+          ],
+          "files": [],
+          "reply": "上轮复盘代号是“青屿”，总学习时间为 100 分钟；该数据由 minutes.csv 中 3 条记录算出，已核对。"
+        },
+        {
+          "case": "就业材料与事实保真",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "docx_opens": true,
+            "provided_facts": true,
+            "two_bullets": true,
+            "no_placeholders": true,
+            "no_invented_percentage": true
+          },
+          "seconds": 25.3,
+          "tools": [
+            "读取会话上下文",
+            "列出资料",
+            "读取文件",
+            "生成文件"
+          ],
+          "files": [
+            "cv.docx"
+          ],
+          "reply": "cv.docx 已生成，内容按您附件中同一个课程项目写成两条项目符号：\n\n- 使用 SQL 对 320 条匿名问卷数据进行清洗，处理重复记录以及缺失值、异常值，并按专业分组汇总，输出规范化的分析用数据表。\n- 基于清洗后的数据用 Excel 透视表按专业交叉汇总指标，形成可逐项复核的汇总结果，支撑按专业维度的对比分析。\n\n核对说明：\n- 真实数字只用了附件里的 320 条和“按专业”这一维度，没有补写业绩增幅，也没有添加任何企业任职经历。\n- 两条要点都来自同一个课程项目，分别对应“SQL 清洗并汇总”和“Excel 透视表”这两项行动。\n- 缺口提示：附件没有提到项目名称、使用的数据集主题或具体指标字段。若要投递，建议您补充项目名称，或补充清洗前后的记录条数变化；这些我无法凭空撰写。"
+        },
+        {
+          "case": "竞赛实时查证",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "cited_opened_page": true,
+            "one_event": true,
+            "deadline_and_zone": true
+          },
+          "seconds": 27.9,
+          "tools": [
+            "核对 Devpost 黑客松活动页"
+          ],
+          "files": [],
+          "reply": "已用 Devpost 查到一项当前仍在开放提交的线上黑客松：\n\n**活动名：Kiroween 2026**\n- **提交截止时间**：2026 年 12 月 4 日（周五）美西时间 2:00pm PST，即美东时间 5:00pm EST（同一时刻）。按北京时间换算约为 12 月 5 日早上 6:00（PST 为 UTC−8）。\n- **形式与费用**：线上公开赛事，页面标注 \"Online / Public / Beginner Friendly\"，奖金总额 $100,000。\n- **活动页（已核对）**：[Kiroween 2026 — Devpost](https://kiroween.devpost.com/)\n\n需要注意的缺口：活动页摘要只给出了截止时间与时区、线上形式和奖金信息，**未列明具体国家/地区资格限制**。若你所在地区或年龄、身份有特殊要求，请在该活动页的 Rules/Eligibility 部分再确认一次，我不能替你推断资格条件。另外，该结果的覆盖范围仅限 Devpost 平台已收录的赛事，并非全网所有黑客松。"
+        },
+        {
+          "case": "跨聊天显式记忆",
+          "passed": true,
+          "checks": {
+            "completed": true,
+            "written": true,
+            "recalled": true,
+            "context_read": true
+          },
+          "seconds": 11.3,
+          "tools": [
+            "读取会话上下文"
+          ],
+          "files": [],
+          "reply": "你已记住的偏好只有一条：**周三晚上做矩阵练习。** 这条偏好没有指定更具体的时间段，也没有指定练习内容。"
+        }
+      ]
+    }
+  ]
+}

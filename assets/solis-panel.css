@@ -1,0 +1,28 @@
+.topright .panel-tool{height:34px;width:34px;border-radius:10px;color:#405348}
+.topright .panel-tool[aria-pressed=true]{background:#26372d;color:#f1f5ee}
+.topright .panel-tool .icon{width:18px;height:18px}
+.artifact.inspector{flex:0 0 clamp(290px,32%,420px);padding:14px 14px 18px 4px;background:transparent;border:0;box-shadow:none;overflow:auto}
+.dock-card{position:relative;color-scheme:dark;color:#f2f2ef;border:1px solid #ffffff17;border-radius:19px;padding:13px 13px 10px;background:linear-gradient(140deg,rgba(46,48,46,.98),rgba(37,40,37,.97));box-shadow:inset 0 1px 0 #ffffff09,0 8px 22px #202b2217;font-size:14px;animation:appear .18s ease-out}
+.dock-head,.dock-row{display:flex;align-items:center;gap:11px;min-width:0}
+.dock-head{padding:0 4px 5px 9px;min-height:31px;color:#babeb8}
+.dock-head strong{min-width:0;flex:1;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-head .dock-icon:last-child{margin-left:auto}
+.dock-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;flex:none;color:#abb2aa}
+.dock-icon .icon{width:16px;height:16px}
+.dock-row{width:100%;min-height:37px;padding:6px 10px;text-align:left;border-radius:8px;text-decoration:none;color:#e7eae5}
+.dock-row .icon{width:17px;height:17px;color:inherit}
+.dock-row span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dock-row small{margin-left:auto;color:#aeb7ad;font-size:11px;white-space:nowrap}
+.dock-row:hover,.dock-icon:hover,.dock-tabs button:hover{background:#ffffff12;color:#fff}
+.dock-row[data-pane=source]{color:#c8cdc6}.dock-row[data-pane=all]{color:#abb3a8}
+.dock-rule{height:1px;background:#ffffff15;margin:9px 9px 10px}
+.sources-head{padding-bottom:0}.dock-empty,.dock-note,.dock-meta,.dock-label{margin:7px 10px 9px;color:#bac3b9;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.dock-menu{position:absolute;top:42px;right:13px;background:#343934;padding:5px;border-radius:9px;border:1px solid #ffffff21;box-shadow:0 6px 17px #12171266;z-index:2}
+.dock-text,.dock-paper{margin:8px 2px 12px;padding:13px 12px;border-radius:9px;background:#191d19;color:#e0e7df;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.75 DM,"Microsoft YaHei",sans-serif;max-height:58dvh;overflow:auto;scrollbar-width:thin}
+.dock-paper h3{margin:0;font-size:14px}.dock-paper p{margin:4px 0 13px}.dock-paper p:last-child{margin-bottom:0}
+.dock-tabs{display:flex;gap:5px;margin:9px 4px}.dock-tabs button{padding:5px 11px;border-radius:6px;color:#b8bfb6;font-size:12px}
+.dock-tabs button[aria-pressed=true]{background:#ffffff18;color:white}
+.dock-text.diff{font:12px/1.7 Consolas,"Microsoft YaHei",monospace}.plusline{color:#b2e3bb}.minusline{color:#ffc0b8}
+.dock-card :focus-visible{outline:2px solid #bedaac;outline-offset:0}
+@media(max-width:940px){.artifact.inspector{inset:6px 5px auto auto;height:auto;max-height:calc(100% - 12px);width:min(405px,96%);padding:4px;z-index:3}.dock-card{background:#292d29;box-shadow:0 12px 35px #1a251e33}}
+@media(max-width:680px){.topright{gap:0}.topright .panel-tool{width:28px;height:30px}.nav button{gap:4px}}
